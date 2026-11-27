@@ -5,6 +5,10 @@ public class DogController : MonoBehaviour
 {
     private const string ANIMATION_SPEED = "Speed";
     private const string ANIMATION_BARK = "Bark";
+    private const float MOVE_THRESHOLD = 0.1f;
+    private const float ANIM_SPEED_WALK = 0.5f;
+    private const float ANIM_SPEED_RUN = 1f;
+    private const float ANIM_DAMP_TIME = 0.1f;
 
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Animator animator;
@@ -73,18 +77,18 @@ public class DogController : MonoBehaviour
 
         // Envoi de la vitesse à l'Animator (0 = Idle, 0.5 = Walk, 1 = Run)
         float animSpeed = 0f;
-        if (moveDirection.magnitude > 0.1f)
+        if (moveDirection.magnitude > MOVE_THRESHOLD)
         {
             if (isRunning)
             {
-                animSpeed = 1f;
+                animSpeed = ANIM_SPEED_RUN;
             }
             else
             {
-                animSpeed = 0.5f;
+                animSpeed = ANIM_SPEED_WALK;
             }
         }
-        animator.SetFloat(ANIMATION_SPEED, animSpeed, 0.1f, Time.deltaTime);
+        animator.SetFloat(ANIMATION_SPEED, animSpeed, ANIM_DAMP_TIME, Time.deltaTime);
     }
 
     void FixedUpdate()
@@ -101,7 +105,7 @@ public class DogController : MonoBehaviour
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
 
         // Tourner le chien en douceur vers sa direction de marche
-        if (moveDirection.magnitude > 0.1f)
+        if (moveDirection.magnitude > MOVE_THRESHOLD)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             Quaternion smoothRotation = Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);

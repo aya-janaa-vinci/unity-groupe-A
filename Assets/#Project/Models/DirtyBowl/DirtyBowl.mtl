@@ -1,0 +1,49 @@
+newmtl Bone
+Kd 0.840 0.800 0.710
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl BowlInside
+Kd 0.350 0.360 0.370
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl BowlRed
+Kd 0.520 0.170 0.140
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Kibble
+Kd 0.320 0.200 0.110
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalDirty
+Kd 0.420 0.440 0.450
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Rust
+Kd 0.450 0.220 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Sludge
+Kd 0.240 0.280 0.160
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 64
+d 1
+

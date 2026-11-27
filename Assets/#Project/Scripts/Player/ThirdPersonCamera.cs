@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ThirdPersonCamera : MonoBehaviour
 {
+    private const float WALL_OFFSET = 0.1f;
+
     [SerializeField] private Transform target; 
     [SerializeField] private float distance = 3.5f;
     [SerializeField] private float mouseSensitivity = 3f;
@@ -62,7 +64,7 @@ public class ThirdPersonCamera : MonoBehaviour
         // Comme Physics.Raycast vu au cours, mais avec une petite sphère (anti-mur)
         if (Physics.SphereCast(target.position, collisionRadius, direction, out RaycastHit hit, distance, collisionMask))
         {
-            finalDistance = Mathf.Clamp(hit.distance - 0.1f, minDistance, distance);
+            finalDistance = Mathf.Clamp(hit.distance - WALL_OFFSET, minDistance, distance);
         }
 
         // Déplacement fluide de la caméra vers sa position finale
