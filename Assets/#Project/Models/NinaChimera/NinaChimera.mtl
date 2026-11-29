@@ -1,0 +1,70 @@
+newmtl PaleSkin
+Kd 0.760 0.750 0.720
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl PaleShadow
+Kd 0.560 0.550 0.530
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl EarPale
+Kd 0.800 0.780 0.740
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Hair
+Kd 0.240 0.160 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl HairDark
+Kd 0.130 0.090 0.070
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl TailBrown
+Kd 0.260 0.170 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl EyeSocket
+Kd 0.030 0.030 0.040
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl EyeGlow
+Kd 0.920 0.950 0.980
+Ka 0.85 0.90 0.95
+Ks 0.4 0.4 0.4
+Ns 64
+d 1
+
+newmtl Nose
+Kd 0.060 0.050 0.060
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Claw
+Kd 0.220 0.200 0.200
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+

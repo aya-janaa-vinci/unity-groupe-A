@@ -1,0 +1,42 @@
+newmtl BubbleGlow
+Kd 0.780 1.000 0.780
+Ka 0.390 0.500 0.390
+Ks 0.5 0.5 0.5
+Ns 64
+d 1
+
+newmtl GlassJar
+Kd 0.750 0.860 0.880
+Ka 0 0 0
+Ks 0.8 0.8 0.8
+Ns 96
+d 0.35
+
+newmtl LiquidGreen
+Kd 0.220 0.920 0.320
+Ka 0.110 0.460 0.160
+Ks 0.5 0.5 0.5
+Ns 64
+d 1
+
+newmtl MetalDark
+Kd 0.180 0.200 0.230
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalShiny
+Kd 0.760 0.780 0.820
+Ka 0 0 0
+Ks 0.6 0.6 0.6
+Ns 72
+d 1
+
+newmtl Specimen
+Kd 0.160 0.220 0.170
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+

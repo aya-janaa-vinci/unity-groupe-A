@@ -1,0 +1,105 @@
+newmtl Badge
+Kd 0.850 0.150 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Boots
+Kd 0.060 0.060 0.070
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Cernes
+Kd 0.500 0.400 0.450
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Coat
+Kd 0.800 0.780 0.680
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Dark
+Kd 0.080 0.040 0.040
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Frame
+Kd 0.050 0.050 0.060
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Gloves
+Kd 0.950 0.820 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Hair
+Kd 0.350 0.330 0.300
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Lens
+Kd 0.280 0.320 0.360
+Ka 0 0 0
+Ks 0.6 0.6 0.6
+Ns 72
+d 1
+
+newmtl Metal
+Kd 0.620 0.620 0.660
+Ka 0 0 0
+Ks 0.6 0.6 0.6
+Ns 72
+d 1
+
+newmtl Pants
+Kd 0.170 0.170 0.200
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Shirt
+Kd 0.620 0.660 0.720
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Skin
+Kd 0.800 0.660 0.580
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Stain
+Kd 0.450 0.380 0.220
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Tie
+Kd 0.450 0.100 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+

@@ -1,0 +1,112 @@
+newmtl Skin
+Kd 0.790 0.630 0.540
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Stubble
+Kd 0.620 0.490 0.430
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Hair
+Kd 0.200 0.180 0.170
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Dark
+Kd 0.100 0.090 0.100
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Cap
+Kd 0.160 0.210 0.290
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl CapVisor
+Kd 0.080 0.100 0.140
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Uniform
+Kd 0.270 0.330 0.420
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl UniformDark
+Kd 0.170 0.220 0.290
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Tie
+Kd 0.100 0.120 0.160
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Badge
+Kd 0.880 0.720 0.180
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 60
+d 1
+
+newmtl Belt
+Kd 0.240 0.170 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Buckle
+Kd 0.700 0.560 0.180
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 60
+d 1
+
+newmtl Pants
+Kd 0.130 0.140 0.160
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Boots
+Kd 0.050 0.050 0.060
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Baton
+Kd 0.090 0.090 0.110
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Metal
+Kd 0.680 0.700 0.740
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 60
+d 1
+
