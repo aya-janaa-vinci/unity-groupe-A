@@ -1,0 +1,56 @@
+newmtl BoardBrown
+Kd 0.380 0.240 0.140
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl InkDark
+Kd 0.150 0.160 0.180
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalDark
+Kd 0.180 0.200 0.230
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalShiny
+Kd 0.760 0.780 0.820
+Ka 0 0 0
+Ks 0.6 0.6 0.6
+Ns 72
+d 1
+
+newmtl PaperOld
+Kd 0.880 0.850 0.760
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl PaperShadow
+Kd 0.780 0.750 0.660
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl PenBlue
+Kd 0.140 0.280 0.560
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl StampRed
+Kd 0.800 0.120 0.100
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+

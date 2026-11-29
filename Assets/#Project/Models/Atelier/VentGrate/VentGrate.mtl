@@ -1,0 +1,35 @@
+newmtl Bolt
+Kd 0.600 0.620 0.650
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 64
+d 1
+
+newmtl DuctBlack
+Kd 0.050 0.050 0.060
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalDark
+Kd 0.180 0.200 0.220
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl MetalDirty
+Kd 0.420 0.440 0.450
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl Rust
+Kd 0.450 0.220 0.120
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+

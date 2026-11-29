@@ -1,0 +1,21 @@
+newmtl RoachDark
+Kd 0.140 0.060 0.030
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl RoachLeg
+Kd 0.180 0.080 0.040
+Ka 0 0 0
+Ks 0.0 0.0 0.0
+Ns 1
+d 1
+
+newmtl RoachShell
+Kd 0.260 0.110 0.050
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 64
+d 1
+
