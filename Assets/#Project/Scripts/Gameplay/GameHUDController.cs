@@ -8,6 +8,7 @@ public class GameHUDController : MonoBehaviour
     private const KeyCode OBJECTIVE_KEY = KeyCode.Tab;
     private const float DIALOGUE_INPUT_DELAY = 0.4f;
     private const float MAX_PERCENT = 100f;
+    private const float OBJECTIVE_FADE_DURATION = 0.8f;
 
     [SerializeField] private float objectiveDisplayDuration = 5f;
     [SerializeField] private float lettersPerSecond = 40f;
@@ -32,6 +33,7 @@ public class GameHUDController : MonoBehaviour
     // Timer pour cacher l'objectif après n secondes
     private float objectiveTimer;
     private bool hasObjective;
+    private float objectiveOpacity = 0f;
 
     // État du texte lettre par lettre
     private bool isDialogueOpen;
@@ -75,23 +77,33 @@ public class GameHUDController : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;
-
+        
+        
         // 1. Rappel manuel de l'objectif avec Tab
         if (hasObjective && Input.GetKeyDown(OBJECTIVE_KEY))
         {
             objectiveBox.style.display = DisplayStyle.Flex;
+            objectiveOpacity = 1f;
+            objectiveBox.style.opacity = objectiveOpacity;
             objectiveTimer = objectiveDisplayDuration;
         }
 
-        // 2. Compte à rebours pour cacher automatiquement l'objectif
+        // 2. Compte à rebours puis fondu progressif (fade-out)
         if (objectiveTimer > 0f)
         {
             objectiveTimer -= Time.deltaTime;
-            if (objectiveTimer <= 0f)
+        }
+        else if (objectiveOpacity > 0f)
+        {
+            objectiveOpacity -= Time.deltaTime / OBJECTIVE_FADE_DURATION;
+            if (objectiveOpacity <= 0f)
             {
+                objectiveOpacity = 0f;
                 objectiveBox.style.display = DisplayStyle.None;
             }
-        }
+            objectiveBox.style.opacity = objectiveOpacity;
+}
+
 
         // 3. Animation du dialogue 
         if (isDialogueOpen)
@@ -132,8 +144,11 @@ public class GameHUDController : MonoBehaviour
     {
         hasObjective = true;
         objectiveLabel.text = objectiveText;
+        objectiveOpacity = 1f;
+        objectiveBox.style.opacity = objectiveOpacity;
         objectiveBox.style.display = DisplayStyle.Flex;
         objectiveTimer = objectiveDisplayDuration;
+
     }
 
     public void UpdateCounter(int freedCount, int totalCount)
