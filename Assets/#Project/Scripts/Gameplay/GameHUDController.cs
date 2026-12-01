@@ -4,6 +4,7 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class GameHUDController : MonoBehaviour
 {
+    private const string OBJECTIVE_LOG_SPEAKER = "Objectif";
     private const KeyCode DIALOGUE_KEY = KeyCode.E;
     private const KeyCode OBJECTIVE_KEY = KeyCode.Tab;
     private const float DIALOGUE_INPUT_DELAY = 0.4f;
@@ -13,6 +14,7 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private float objectiveDisplayDuration = 5f;
     [SerializeField] private float lettersPerSecond = 40f;
 
+    private JournalController journal;
     private VisualElement objectiveBox;
     private Label objectiveLabel;
 
@@ -48,6 +50,8 @@ public class GameHUDController : MonoBehaviour
 
     void OnEnable()
     {
+        journal = GetComponent<JournalController>();
+
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
 
         objectiveBox = root.Q<VisualElement>("ObjectiveBox");
@@ -142,6 +146,12 @@ public class GameHUDController : MonoBehaviour
 
     public void ShowObjective(string objectiveText)
     {
+
+        if (journal != null)
+        {
+            journal.AddEntry(LogCategory.Info, OBJECTIVE_LOG_SPEAKER, objectiveText);
+        }
+
         hasObjective = true;
         objectiveLabel.text = objectiveText;
         objectiveOpacity = 1f;
@@ -184,6 +194,11 @@ public class GameHUDController : MonoBehaviour
 
     public void ShowDialogue(string speaker, string message)
     {
+        if(journal != null)
+        {
+            journal.AddEntry(LogCategory.Dialogue, speaker, message);
+        }
+
         isDialogueOpen = true;
         fullDialogueText = message;
         shownCharacters = 0f;

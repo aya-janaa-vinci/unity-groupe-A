@@ -22,5 +22,21 @@
                 <ui:Label name="ContinueHint" text="[E] Suite" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgba(238, 232, 218, 0.78); font-size: 14px; -unity-text-align: middle-right; margin-top: 10px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="JournalOverlay" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(6, 7, 9, 0.78); align-items: center; justify-content: center; display: none;">
+            <ui:VisualElement name="JournalPanel" style="width: 72%; max-width: 780px; min-width: 380px; height: 74%; background-color: rgba(10, 11, 14, 0.97); border-width: 2px; border-color: rgb(195, 186, 168); padding: 4px;">
+                <ui:VisualElement style="flex-grow: 1; border-width: 1px; border-color: rgb(165, 42, 38); padding: 18px 22px;">
+                    <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <ui:Label text="Journal" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/HorrorFont-Regular.ttf?fileID=12800000&amp;guid=1897016501e2fa64fb1c9d82cc0f5e43&amp;type=3#HorrorFont-Regular&quot;); color: rgb(238, 232, 218); font-size: 40px; letter-spacing: 2px;"/>
+                        <ui:Button name="CloseJournalBtn" text="[J] Fermer" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); background-color: rgba(255, 255, 255, 0.06); color: rgb(238, 232, 218); border-width: 1px; border-color: rgba(195, 186, 168, 0.5); font-size: 14px; padding: 6px 12px;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="JournalTabs" style="flex-direction: row; margin-bottom: 14px;">
+                        <ui:Button name="TabAllBtn" text="Tout" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); background-color: rgb(232, 224, 206); color: rgb(12, 12, 14); border-width: 1px; border-color: rgb(195, 186, 168); font-size: 15px; -unity-font-style: bold; padding: 6px 14px; margin-right: 8px;"/>
+                        <ui:Button name="TabDialogueBtn" text="Dialogues" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); background-color: rgba(255, 255, 255, 0.05); color: rgb(238, 232, 218); border-width: 1px; border-color: rgba(195, 186, 168, 0.45); font-size: 15px; padding: 6px 14px; margin-right: 8px;"/>
+                        <ui:Button name="TabInfoBtn" text="Infos" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); background-color: rgba(255, 255, 255, 0.05); color: rgb(238, 232, 218); border-width: 1px; border-color: rgba(195, 186, 168, 0.45); font-size: 15px; padding: 6px 14px;"/>
+                    </ui:VisualElement>
+                    <ui:ScrollView name="JournalList" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.35); border-width: 1px; border-color: rgba(195, 186, 168, 0.28); padding: 10px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
