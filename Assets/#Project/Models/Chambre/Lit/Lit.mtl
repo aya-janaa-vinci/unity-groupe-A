@@ -1,0 +1,49 @@
+newmtl IronBlack
+Kd 0.090 0.090 0.100
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Brass
+Kd 0.720 0.570 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Mattress
+Kd 0.800 0.770 0.660
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Sheet
+Kd 0.740 0.720 0.640
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Blanket
+Kd 0.850 0.850 0.800
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+map_Kd Blanket.png
+
+newmtl Pillow
+Kd 0.840 0.820 0.740
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl PillowStain
+Kd 0.700 0.640 0.500
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1

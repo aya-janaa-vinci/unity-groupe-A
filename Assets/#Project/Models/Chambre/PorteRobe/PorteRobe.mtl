@@ -1,0 +1,34 @@
+newmtl WoodDark
+Kd 0.200 0.120 0.080
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl WoodMid
+Kd 0.340 0.210 0.120
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Brass
+Kd 0.720 0.570 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Robe
+Kd 0.340 0.300 0.220
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl RobeLapel
+Kd 0.200 0.170 0.140
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1

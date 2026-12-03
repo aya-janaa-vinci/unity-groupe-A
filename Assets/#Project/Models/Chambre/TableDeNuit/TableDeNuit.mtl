@@ -1,0 +1,83 @@
+newmtl WoodMid
+Kd 0.340 0.210 0.120
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl WoodDark
+Kd 0.200 0.120 0.080
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Inside
+Kd 0.060 0.045 0.040
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl WoodWorn
+Kd 0.460 0.320 0.200
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Brass
+Kd 0.720 0.570 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Paper
+Kd 0.860 0.820 0.700
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Glass
+Kd 0.600 0.700 0.720
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Water
+Kd 0.620 0.780 0.740
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Stain
+Kd 0.400 0.300 0.200
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Amber
+Kd 0.620 0.320 0.070
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Cap
+Kd 0.900 0.900 0.860
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Pill
+Kd 0.920 0.920 0.880
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1

@@ -1,0 +1,41 @@
+newmtl BookRed
+Kd 0.450 0.120 0.120
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Pages
+Kd 0.820 0.780 0.650
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Brass
+Kd 0.720 0.570 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl BookGreen
+Kd 0.160 0.300 0.220
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl BookBrown
+Kd 0.350 0.220 0.120
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl BookBlue
+Kd 0.140 0.200 0.340
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1

@@ -1,0 +1,27 @@
+newmtl Leather
+Kd 0.240 0.140 0.090
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Strap
+Kd 0.140 0.090 0.060
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Brass
+Kd 0.720 0.570 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+
+newmtl Inside
+Kd 0.060 0.045 0.040
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1

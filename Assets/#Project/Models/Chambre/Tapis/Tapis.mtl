@@ -1,0 +1,14 @@
+newmtl Rug
+Kd 1.000 1.000 1.000
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
+map_Kd Rug.png
+
+newmtl Cord
+Kd 0.580 0.460 0.240
+Ka 0 0 0
+Ks 0.00 0.00 0.00
+Ns 1
+d 1
