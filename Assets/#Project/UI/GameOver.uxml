@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="GameOverOverlay" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(8, 4, 5, 0.90); align-items: center; justify-content: center;">
+        <ui:VisualElement style="width: 62%; max-width: 560px; min-width: 340px; background-color: rgba(10, 10, 12, 0.96); border-width: 2px; border-color: rgb(195, 186, 168); padding: 5px;">
+            <ui:VisualElement style="border-width: 1px; border-color: rgb(175, 42, 38); padding: 28px 26px; align-items: center;">
+                <ui:Label name="TitleLabel" text="ATTRAPE" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/HorrorFont-Regular.ttf?fileID=12800000&amp;guid=1897016501e2fa64fb1c9d82cc0f5e43&amp;type=3#HorrorFont-Regular&quot;); color: rgb(205, 52, 46); font-size: 72px; letter-spacing: 4px; margin-bottom: 10px;"/>
+                <ui:Label name="ReasonLabel" text="Un gardien t'a repéré." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(238, 232, 218); font-size: 18px; -unity-text-align: middle-center; white-space: normal; margin-bottom: 26px;"/>
+                <ui:Button name="RetryButton" text="Recommencer" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); width: 240px; background-color: rgb(175, 42, 38); color: rgb(255, 255, 255); border-width: 1px; border-color: rgb(232, 224, 206); font-size: 18px; -unity-font-style: bold; padding: 10px 18px; margin-bottom: 12px;"/>
+                <ui:Button name="MenuButton" text="Menu principal" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); width: 240px; background-color: rgba(255, 255, 255, 0.06); color: rgb(238, 232, 218); border-width: 1px; border-color: rgba(195, 186, 168, 0.55); font-size: 16px; padding: 10px 18px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

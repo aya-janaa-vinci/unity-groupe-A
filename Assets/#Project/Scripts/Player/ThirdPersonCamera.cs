@@ -31,6 +31,8 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void Update()
     {
+
+        if(Time.timeScale == 0f) return;
         
         // Échap libère la souris, clic gauche la reverrouille
         if (Input.GetKeyDown(KeyCode.Escape))
