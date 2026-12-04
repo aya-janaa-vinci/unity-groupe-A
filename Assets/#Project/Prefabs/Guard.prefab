@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8441298421255678107}
   - component: {fileID: 1399342949040393498}
   m_Layer: 0
-  m_Name: Flashlight
+  m_Name: FlashlightBeam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 687114712704531037}
   serializedVersion: 2
   m_LocalRotation: {x: 0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: 0, y: 1.3, z: 0.3}
+  m_LocalPosition: {x: 0.3, y: 0.85, z: 0.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -258,11 +258,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7948288192856654716}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.36, y: -0, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8268772000316464555}
   - {fileID: 2329250196458275046}
   - {fileID: 5498227349345565981}
   m_Father: {fileID: 0}
@@ -313,3 +314,65 @@ MonoBehaviour:
   chaseSpeed: 4.1
   loseSightDuration: 3
   maxChaseDistance: 14
+--- !u!1001 &1437929768113253817
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5149507274135735921}
+    m_Modifications:
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674073836914404008, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+      propertyPath: m_Name
+      value: Flashlight (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+--- !u!4 &8268772000316464555 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7004251712346566674, guid: 538cbec1e9fb67a40a3b2e8967a546b6, type: 3}
+  m_PrefabInstance: {fileID: 1437929768113253817}
+  m_PrefabAsset: {fileID: 0}
