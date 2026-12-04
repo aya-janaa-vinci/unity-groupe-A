@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="SplashRoot" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(6, 9, 12); overflow: hidden;">
+
+        <!-- Phase 1 : Splash anime WARM games -->
+        <ui:VisualElement name="LogoStage" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; opacity: 1;">
+            <ui:VisualElement name="Background" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/Background_1920x1080.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4001&amp;type=3#Background_1920x1080&quot;); -unity-background-scale-mode: scale-and-crop;" />
+
+            <!-- Conteneur signature WARM games (echelle 0.65 du repere Figma 1000x400) -->
+            <ui:VisualElement name="SignatureContainer" picking-mode="Ignore" style="width: 650px; height: 260px; position: relative;">
+                <ui:VisualElement name="LayerM" picking-mode="Ignore" style="position: absolute; left: 431.03px; top: 54.6px; width: 147.13px; height: 85.8px; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/M.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4005&amp;type=3#M&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement name="LayerW" picking-mode="Ignore" style="position: absolute; left: 71.83px; top: 68.25px; width: 147.12px; height: 72.15px; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/W.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4002&amp;type=3#W&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement name="LayerA" picking-mode="Ignore" style="position: absolute; left: 238.45px; top: 54.6px; width: 81.51px; height: 85.8px; opacity: 0; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/A.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4003&amp;type=3#A&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement name="LayerR" picking-mode="Ignore" style="position: absolute; left: 339.46px; top: 54.6px; width: 72.07px; height: 85.8px; opacity: 0; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/R.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4004&amp;type=3#R&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement name="LayerGames" picking-mode="Ignore" style="position: absolute; left: 263.25px; top: 171.6px; width: 120.9px; height: 17.55px; opacity: 0; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/GAMES.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4006&amp;type=3#GAMES&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Phase 2 : Ecran d'avertissement & mentions legales AAA -->
+        <ui:VisualElement name="DisclaimerStage" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; opacity: 0; display: none;">
+            <ui:VisualElement picking-mode="Ignore" style="max-width: 760px; align-items: center; padding-left: 48px; padding-right: 48px;">
+                <ui:VisualElement name="HeadphoneIcon" picking-mode="Ignore" style="width: 44px; height: 44px; margin-bottom: 14px; opacity: 0.82; background-image: url(&quot;project://database/Assets/%23Project/UI/Splash/Icon_Headphones.png?fileID=2800000&amp;guid=1a2b3c4d5e6f40718a9b0c1d2e3f4012&amp;type=3#Icon_Headphones&quot;); -unity-background-scale-mode: scale-to-fit;" />
+
+                <ui:Label text="AVERTISSEMENT" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(205, 52, 46); font-size: 16px; -unity-font-style: bold; letter-spacing: 6px; margin-bottom: 18px; -unity-text-align: middle-center;" />
+
+                <ui:Label text="Pour une immersion optimale, il est recommandé de jouer avec un casque audio.&#10;Ce jeu contient une atmosphère sombre et des effets sonores brusques." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(235, 231, 220); font-size: 16px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 24px;" />
+
+                <ui:VisualElement style="width: 96px; height: 1px; background-color: rgba(235, 231, 220, 0.24); margin-bottom: 24px;" />
+
+                <ui:Label text="RISKOUS est une œuvre de fiction. Toute ressemblance avec des personnes, des lieux ou des faits réels serait purement fortuite. Aucun chien n'a été maltraité durant le développement de ce jeu." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(164, 158, 144); font-size: 14px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 34px;" />
+
+                <ui:Label text="© 2026 WARM games. Tous droits réservés.  •  Propulsé par Unity." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(118, 113, 103); font-size: 12px; letter-spacing: 2px; -unity-text-align: middle-center;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
