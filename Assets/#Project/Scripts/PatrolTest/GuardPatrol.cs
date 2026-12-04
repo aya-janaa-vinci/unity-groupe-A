@@ -20,8 +20,10 @@ public class GuardPatrol : MonoBehaviour
     [SerializeField] private float chaseSpeed = 5.5f;
     [SerializeField] private float loseSightDuration = 3f;
     [SerializeField] private float maxChaseDistance = 14f;
+    [SerializeField] private float catchDistance = 1.2f;
 
     private NavMeshAgent agent;
+    private GameOverController gameOverController;
     private GuardState currentState = GuardState.Patrol;
     private int index = 0;
     private float loseSightTimer = 0f;
@@ -29,8 +31,9 @@ public class GuardPatrol : MonoBehaviour
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        gameOverController = FindAnyObjectByType<GameOverController>();
 
-        if(player == null)
+        if (player == null)
         {
             GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
             if (foundPlayer != null) player = foundPlayer.transform;
@@ -97,6 +100,16 @@ public class GuardPatrol : MonoBehaviour
         agent.SetDestination(player.position);
 
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        // Attrape le joueur si le garde est suffisamment proche
+        if (distanceToPlayer <= catchDistance)
+        {
+            if (gameOverController != null)
+            {
+                gameOverController.TriggerGameOver();
+            }
+            return;
+        }
 
         if (CanSeePlayer())
         {
