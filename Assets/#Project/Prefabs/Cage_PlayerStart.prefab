@@ -464,6 +464,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cage_Key
       objectReference: {fileID: 0}
+    - target: {fileID: 4034891622832019056, guid: a926153230fc7784fabd8d56e37c1e2a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4374402754872495306, guid: a926153230fc7784fabd8d56e37c1e2a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2
