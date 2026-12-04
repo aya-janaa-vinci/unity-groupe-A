@@ -26,7 +26,7 @@ public static class ChambrePrefabBuilder
         {"Sheet", (new Color(0.740f, 0.720f, 0.640f), 0.050f, 0.000f, false, "")},
         {"Pillow", (new Color(0.840f, 0.820f, 0.740f), 0.050f, 0.000f, false, "")},
         {"Blanket", (new Color(0.850f, 0.850f, 0.800f), 0.050f, 0.000f, false, "Lit/Blanket.png")},
-        {"Curtain", (new Color(0.950f, 0.950f, 0.950f), 0.100f, 0.000f, false, "Rideaux/Curtain.png")},
+        {"Curtain", (new Color(0.950f, 0.950f, 0.950f), 0.100f, 0.000f, false, "RideauxFermes/Curtain.png")},
         {"PillowStain", (new Color(0.700f, 0.640f, 0.500f), 0.050f, 0.000f, false, "")},
         {"Cord", (new Color(0.580f, 0.460f, 0.240f), 0.300f, 0.100f, false, "")},
         {"Ceramic", (new Color(0.760f, 0.730f, 0.640f), 0.600f, 0.000f, false, "")},
@@ -67,7 +67,7 @@ public static class ChambrePrefabBuilder
         {"Pill", (new Color(0.920f, 0.920f, 0.880f), 0.400f, 0.000f, false, "")},
     };
 
-    static readonly string[] Names = { "Lit", "TableDeNuit", "LampeChevet", "Armoire", "Rideaux", "CadrePortrait", "CadreDiplome", "Miroir", "Tapis", "PorteRobe", "Blouse", "Pantoufles", "Reveil", "Livres", "Valise", "Corbeille" };
+    static readonly string[] Names = { "Lit", "TableDeNuit", "LampeChevet", "Armoire", "Rideaux", "RideauxFermes", "CadrePortrait", "CadreDiplome", "Miroir", "Tapis", "PorteRobe", "Blouse", "Pantoufles", "Reveil", "Livres", "Valise", "Corbeille" };
 
     // collisions : nom, centre, taille
     static readonly (string name, Vector3 center, Vector3 size)[] Colliders =

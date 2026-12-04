@@ -10,12 +10,19 @@ public class DogController : MonoBehaviour
     private const float ANIM_SPEED_RUN = 1f;
     private const float ANIM_DAMP_TIME = 0.1f;
 
+    // Constantes du correctif / debug pour monter les escaliers tout droit
+    private const float STEP_LOWER_OFFSET = 0.05f;
+    private const float STEP_LOWER_DISTANCE = 0.65f;
+    private const float STEP_UPPER_DISTANCE = 0.75f;
+
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Animator animator;
 
     [SerializeField] private float walkSpeed = 3.5f;
     [SerializeField] private float runSpeed = 6.5f;
     [SerializeField] private float rotationSpeed = 10f;
+    [SerializeField] private float stepHeight = 0.38f;
+    [SerializeField] private float stepSmooth = 4.5f;
 
     public bool canMove = true; // Pour situations où le chien ne peut pas bouger, commme en phase 1.
 
@@ -53,8 +60,8 @@ public class DogController : MonoBehaviour
 
         //compatible qwerty et azerty car prend la position physique sur le clavier
         if (Input.GetKey(KeyCode.D)) horizontal += 1f;
-        if (Input.GetKey(KeyCode.A)) horizontal -= 1f; 
-        if (Input.GetKey(KeyCode.W)) vertical += 1f;   
+        if (Input.GetKey(KeyCode.A)) horizontal -= 1f;
+        if (Input.GetKey(KeyCode.W)) vertical += 1f;
         if (Input.GetKey(KeyCode.S)) vertical -= 1f;
 
         isRunning = Input.GetKey(KeyCode.LeftShift); //on affecte a isRunning le resultat de l'appui sur la touche shift (appuye ? true : false)
@@ -100,7 +107,7 @@ public class DogController : MonoBehaviour
             currentSpeed = runSpeed;
         }
 
-        
+
         Vector3 velocity = moveDirection * currentSpeed;
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
 
@@ -110,6 +117,31 @@ public class DogController : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             Quaternion smoothRotation = Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
             rb.MoveRotation(smoothRotation);
+
+            // Debug / correctif escaliers : aide le chien à franchir les marches tout droit
+            HandleStairs();
+        }
+    }
+
+    // Debug escaliers : la capsule horizontale du chien bloque contre les marches de face.
+    // On teste avec 2 raycasts (bas et haut) : si un obstacle est devant les pattes mais que c'est libre au-dessus,
+    // c'est une marche (pas un mur ni une cage) -> on soulève doucement le chien.
+    private void HandleStairs()
+    {
+        int obstacleMask = ~(1 << gameObject.layer);
+        Vector3 lowerOrigin = rb.position + Vector3.up * STEP_LOWER_OFFSET;
+        Vector3 upperOrigin = rb.position + Vector3.up * stepHeight;
+
+        bool lowerHit = Physics.Raycast(lowerOrigin, moveDirection, STEP_LOWER_DISTANCE, obstacleMask, QueryTriggerInteraction.Ignore);
+        bool upperHit = Physics.Raycast(upperOrigin, moveDirection, STEP_UPPER_DISTANCE, obstacleMask, QueryTriggerInteraction.Ignore);
+
+        if (lowerHit && !upperHit)
+        {
+            rb.position += Vector3.up * (stepSmooth * Time.fixedDeltaTime);
+            if (rb.linearVelocity.y < 0f)
+            {
+                rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            }
         }
     }
 }

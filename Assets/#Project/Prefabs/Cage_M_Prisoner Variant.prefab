@@ -132,7 +132,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6017639923057661138, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2654232615823578946}
+    - targetCorrespondingSourceObject: {fileID: 6017639923057661138, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7799585399570091498}
   m_SourcePrefab: {fileID: 100100000, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
+--- !u!4 &2939875756560498655 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5530825641807332430, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
+  m_PrefabInstance: {fileID: 7209693399339662225}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3948292634725757894 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5964699714807973975, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
@@ -158,8 +166,8 @@ MonoBehaviour:
   requiresKey: 0
   missingKeyDialogue: "Le cadenas ne bouge pas. Il doit y avoir une cl\xE9 cach\xE9e dans la cage."
   isPlayerStartCage: 0
-  doorTransform: {fileID: 0}
-  lockObject: {fileID: 0}
+  doorTransform: {fileID: 2939875756560498655}
+  lockObject: {fileID: 5458120374317104736}
   prisonerDog: {fileID: 0}
   hud: {fileID: 0}
   cageManager: {fileID: 0}
@@ -169,3 +177,29 @@ MonoBehaviour:
   doorOpenSpeed: 4
   prisonerDestroyDelay: 2.5
   prisonerDialogue: "Merci ! Occupe-toi de lib\xE9rer un autre chien !"
+--- !u!65 &7799585399570091498
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4003429941714743107}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1, y: 0.9, z: 0.8}
+  m_Center: {x: 0, y: 0.5, z: -0.6}
+--- !u!1 &5458120374317104736 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3437049697441695217, guid: ac4e36ae33e37794199ee0c3b9320830, type: 3}
+  m_PrefabInstance: {fileID: 7209693399339662225}
+  m_PrefabAsset: {fileID: 0}

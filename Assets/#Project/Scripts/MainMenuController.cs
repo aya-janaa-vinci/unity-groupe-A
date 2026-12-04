@@ -4,11 +4,17 @@ using UnityEngine.UIElements;
 
 public class MainMenuController : MonoBehaviour
 {
+    private const string GAME_SCENE_NAME = "main_game";
+
     private PanelRenderer panelRenderer;
     private int uiVersion = -1;
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
+
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReload);
     }
@@ -34,6 +40,6 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-        playButton.clicked += () => SceneManager.LoadScene("demo_bat_scene");
+        playButton.clicked += () => SceneManager.LoadScene(GAME_SCENE_NAME);
     }
 }
