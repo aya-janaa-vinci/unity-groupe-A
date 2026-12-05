@@ -92,7 +92,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a16b12eede2471f459629695e30d3658, type: 3}
   m_PrefabInstance: {fileID: 6057337542595081040}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &6057337542595081042 stripped
+--- !u!4 &6018292462030230715 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a16b12eede2471f459629695e30d3658, type: 3}
   m_PrefabInstance: {fileID: 6057337542595081040}
@@ -248,7 +248,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6057337542595081042}
+  m_Father: {fileID: 6018292462030230715}
   m_LocalEulerAnglesHint: {x: 78, y: 0, z: 0}
 --- !u!108 &7200000203
 Light:
@@ -261,10 +261,10 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.72, g: 0.83, b: 1, a: 1}
-  m_Intensity: 18
-  m_Range: 8
-  m_SpotAngle: 35
-  m_InnerSpotAngle: 16
+  m_Intensity: 5.5
+  m_Range: 7.5
+  m_SpotAngle: 64
+  m_InnerSpotAngle: 0
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -345,7 +345,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6057337542595081042}
+  m_Father: {fileID: 6018292462030230715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!108 &7200000303
 Light:
@@ -442,7 +442,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6057337542595081042}
+  m_Father: {fileID: 6018292462030230715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &7200000403
 AudioSource:
@@ -547,7 +547,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 6057337542595081042}
+    m_TransformParent: {fileID: 6018292462030230715}
     m_Modifications:
     - target: {fileID: 7653324085915018496, guid: 54e53e5a1f39da945b1eacbe94183ec2, type: 3}
       propertyPath: m_LocalPosition.x

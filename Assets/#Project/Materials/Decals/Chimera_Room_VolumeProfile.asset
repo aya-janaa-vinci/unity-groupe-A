@@ -45,7 +45,7 @@ MonoBehaviour:
   intensity:
     <fieldHash>k__BackingField: 1279295568
     m_OverrideState: 1
-    m_Value: 0.45
+    m_Value: 0.38
   smoothness:
     <fieldHash>k__BackingField: 1518645960
     m_OverrideState: 1
@@ -71,11 +71,11 @@ MonoBehaviour:
   postExposure:
     <fieldHash>k__BackingField: -1469790144
     m_OverrideState: 1
-    m_Value: -0.45
+    m_Value: -0.6
   contrast:
     <fieldHash>k__BackingField: -1230439752
     m_OverrideState: 1
-    m_Value: 16
+    m_Value: 12
   colorFilter:
     <fieldHash>k__BackingField: -991089360
     m_OverrideState: 0
@@ -87,7 +87,7 @@ MonoBehaviour:
   saturation:
     <fieldHash>k__BackingField: -512388576
     m_OverrideState: 1
-    m_Value: -30
+    m_Value: -25
 --- !u!114 &1003
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -109,7 +109,7 @@ MonoBehaviour:
   intensity:
     <fieldHash>k__BackingField: 164112744
     m_OverrideState: 1
-    m_Value: 0.38
+    m_Value: 0.28
   response:
     <fieldHash>k__BackingField: 403463136
     m_OverrideState: 1
@@ -157,11 +157,11 @@ MonoBehaviour:
   threshold:
     <fieldHash>k__BackingField: -175068136
     m_OverrideState: 1
-    m_Value: 0.9
+    m_Value: 1.2
   intensity:
     <fieldHash>k__BackingField: 64282256
     m_OverrideState: 1
-    m_Value: 0.75
+    m_Value: 0.22
   scatter:
     <fieldHash>k__BackingField: 303632648
     m_OverrideState: 1
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.LiftGammaGain
-  active: 1
+  active: 0
   <displayName>k__BackingField: 
   lift:
     <fieldHash>k__BackingField: 418333472
