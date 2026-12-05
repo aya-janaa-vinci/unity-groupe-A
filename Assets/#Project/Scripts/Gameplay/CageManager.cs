@@ -10,7 +10,7 @@ public class CageManager : MonoBehaviour
     [SerializeField] private GameHUDController hud;
     [SerializeField] private int totalDogsToFree = 3;
     [SerializeField] private bool enableDebugCreditsKey = true;
-
+    [SerializeField] private Phase3Director phase3;
     private int freedDogs = 0;
 
     public bool StartCageEscaped { get; private set; }
@@ -23,6 +23,8 @@ public class CageManager : MonoBehaviour
         {
             hud.ShowObjective("Trouver un moyen de sortir de la cage");
         }
+
+        if (phase3 == null) phase3 = FindFirstObjectByType<Phase3Director>();
     }
 
     void Update()
@@ -93,8 +95,9 @@ public class CageManager : MonoBehaviour
             if (freedDogs >= totalDogsToFree)
             {
                 hud.ShowObjective(
-                    "Tous les chiens sont libres ! Place à la révolte !");
+                    "Tous les chiens sont libres, va les retrouver pour vous échapper");
             }
+            if (phase3 != null) phase3.OnAllDogsFreed();
         }
     }
 
