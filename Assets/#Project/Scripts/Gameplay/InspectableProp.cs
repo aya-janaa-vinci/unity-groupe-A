@@ -3,11 +3,15 @@ using UnityEngine;
 /// <summary>
 /// Permet d'inspecter un objet ou un corps dans le decor avec la touche E
 /// et d'afficher une replique dans le GameHUD existant.
+/// Verifie le meme etage, une distance courte au sol et l'absence de mur entre les deux.
 /// </summary>
 public class InspectableProp : MonoBehaviour
 {
+    private const float MAX_VERTICAL_DELTA = 1.1f;
+    private const float MAX_EFFECTIVE_RANGE = 1.55f;
+
     [Header("Interaction")]
-    [SerializeField] private float interactRange = 2.5f;
+    [SerializeField] private float interactRange = 1.5f;
     [SerializeField] private string promptKey = GameTexts.KEY_INTERACT;
     [SerializeField] private string promptMessage = GameTexts.PROMPT_INSPECT;
 
@@ -35,7 +39,7 @@ public class InspectableProp : MonoBehaviour
 
     private void Update()
     {
-        if (hud == null || playerTransform == null) return;
+        if (Time.timeScale == 0f || hud == null || playerTransform == null) return;
 
         bool dialogueOpen = hud.IsDialogueOpen();
         if (wasDialogueOpen && !dialogueOpen)
@@ -45,23 +49,18 @@ public class InspectableProp : MonoBehaviour
         }
         wasDialogueOpen = dialogueOpen;
 
-        float dist = Vector3.Distance(playerTransform.position, transform.position);
-        bool inRange = dist <= interactRange;
-
         if (dialogueOpen)
         {
-            if (activeOwner == this)
-            {
-                hud.HidePrompt();
-                activeOwner = null;
-            }
+            ReleasePrompt();
             return;
         }
+
+        bool inRange = IsPlayerInValidRange(out float horizDist);
 
         if (inRange)
         {
             if (activeOwner == null || activeOwner == this ||
-                dist < Vector3.Distance(playerTransform.position, activeOwner.transform.position))
+                horizDist < HorizontalDistance(playerTransform.position, activeOwner.transform.position))
             {
                 activeOwner = this;
                 hud.ShowPrompt(promptKey, promptMessage);
@@ -69,24 +68,69 @@ public class InspectableProp : MonoBehaviour
 
             if (activeOwner == this && Time.time >= nextInteractTime && Input.GetKeyDown(KeyCode.E))
             {
-                hud.HidePrompt();
-                activeOwner = null;
+                ReleasePrompt();
                 hud.ShowDialogue(speakerName, dialogueText);
             }
         }
         else if (activeOwner == this)
         {
-            hud.HidePrompt();
-            activeOwner = null;
+            ReleasePrompt();
         }
     }
 
-    private void OnDisable()
+    private bool IsPlayerInValidRange(out float horizDist)
+    {
+        Vector3 pPos = playerTransform.position;
+        Vector3 myPos = transform.position;
+        horizDist = HorizontalDistance(pPos, myPos);
+
+        // 1. Meme etage obligatoire (bloque declenchement depuis l'etage en dessous/au-dessus)
+        if (Mathf.Abs(pPos.y - myPos.y) > MAX_VERTICAL_DELTA)
+        {
+            return false;
+        }
+
+        // 2. Rayon horizontal court pour ne pas deborder sur les portes/cages voisines
+        float effectiveRange = Mathf.Min(interactRange, MAX_EFFECTIVE_RANGE);
+        if (horizDist > effectiveRange)
+        {
+            return false;
+        }
+
+        // 3. Verifie qu'aucun mur ou porte fermee ne separe le joueur du corps
+        Vector3 origin = pPos + Vector3.up * 0.45f;
+        Vector3 target = myPos + Vector3.up * 0.35f;
+        if (Physics.Linecast(origin, target, out RaycastHit hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            Transform hitTf = hit.transform;
+            if (hitTf != playerTransform && !hitTf.IsChildOf(playerTransform) &&
+                hitTf != transform && !hitTf.IsChildOf(transform))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static float HorizontalDistance(Vector3 a, Vector3 b)
+    {
+        float dx = a.x - b.x;
+        float dz = a.z - b.z;
+        return Mathf.Sqrt(dx * dx + dz * dz);
+    }
+
+    private void ReleasePrompt()
     {
         if (activeOwner == this)
         {
             if (hud != null) hud.HidePrompt();
             activeOwner = null;
         }
+    }
+
+    private void OnDisable()
+    {
+        ReleasePrompt();
     }
 }
