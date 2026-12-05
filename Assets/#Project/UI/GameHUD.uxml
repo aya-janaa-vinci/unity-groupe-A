@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:VisualElement name="HudRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;">
         <ui:VisualElement name="ObjectiveBox" picking-mode="Ignore" style="position: absolute; top: 24px; left: 24px; background-color: rgba(10, 10, 12, 0.88); border-width: 1px; border-color: rgba(195, 186, 168, 0.55); padding: 10px 16px;">
             <ui:Label name="ObjectiveLabel" text="Trouver un moyen de sortir" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(238, 232, 218); font-size: 18px;"/>
