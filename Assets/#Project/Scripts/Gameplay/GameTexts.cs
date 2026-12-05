@@ -1,0 +1,60 @@
+/// <summary>
+/// Source unique de toutes les chaines de texte affichees dans le HUD,
+/// les objectifs, les prompts et les dialogues.
+/// Toutes les valeurs sont en const string
+/// </summary>
+public static class GameTexts
+{
+    // --- Noms des intervenants ---
+    public const string SPEAKER_PLAYER = "Moi";
+    public const string SPEAKER_FREED_DOG = "Chien libéré";
+    public const string SPEAKER_OBJECTIVE = "Objectif";
+
+    // --- Touches affichees dans les prompts ---
+    public const string KEY_INTERACT = "E";
+    public const string KEY_SPACE = "SPACE";
+
+    // --- HUD & Journal ---
+    public const string HUD_COUNTER_PREFIX = "Chiens libérés : ";
+    public const string HUD_COUNTER_SEPARATOR = " / ";
+    public const string JOURNAL_EMPTY = "Aucune entrée enregistrée.";
+
+    // --- Objectifs ---
+    public const string OBJ_ESCAPE_START_CAGE = "Trouver un moyen de sortir de la cage";
+    public const string OBJ_FIND_EXIT = "Trouver la sortie";
+    public const string OBJ_FREE_OTHER_DOGS = "Libérer les autres chiens";
+    public const string OBJ_ALL_DOGS_FREED = "Tous les chiens sont libres ! Place à la révolte !";
+
+    // --- Dialogues histoire ---
+    public const string DLG_ESCAPED_START_CAGE = "Vite, je dois trouver la sortie !";
+    public const string DLG_HESITATION = "...";
+    public const string DLG_EXIT_DILEMMA = "Je peux pas les laisser pourrir ici... c'est mes freros de croquette !";
+    public const string DLG_RIKSOU_RESCUE = "Ne vous inquiétez pas, Riksou à la Riskouss !!";
+
+    // --- Dialogues par defaut (cages, cles, inspection) ---
+    public const string DLG_CAGE_NEEDS_KEY_1 = "Hmm, on dirait qu'il faut une clé spéciale pour ouvrir cette cage.";
+    public const string DLG_CAGE_NEEDS_KEY_2 = "Où peut-elle bien être ?!";
+    public const string DLG_PRISONER_DEFAULT = "Merci ! Occupe-toi de libérer un autre chien !";
+    public const string DLG_KEY_PICKUP = "Une clé !";
+    public const string DLG_INSPECT_DEFAULT = "Ew...";
+
+    // --- Prompts d'interaction ---
+    public const string PROMPT_EXAMINE_LOCK = "Examiner le cadenas";
+    public const string PROMPT_FORCE_LOCK = "Forcer le cadenas";
+    public const string PROMPT_FREE_DOG = "Libérer le chien";
+    public const string PROMPT_OPEN_DOOR = "Ouvrir la porte";
+    public const string PROMPT_CLOSE_DOOR = "Fermer la porte";
+    public const string PROMPT_PICKUP_KEY = "Ramasser la clé";
+    public const string PROMPT_INSPECT = "Inspecter";
+
+    // --- Variantes aleatoires quand on libere un chien (tirees sans doublon) ---
+    public static readonly string[] FREED_DOG_LINES =
+    {
+        "La rentrée c'est dur, la sortie c'est sûr !",
+        "Enfin libre ! Merci fréro, on se retrouve dehors !",
+        "Deux semaines aux croquettes premier prix... j'en pouvais plus !",
+        "Wouf ! Merci chef, libère les autres qu'on se tire d'ici !",
+        "J'ai cru que j'allais finir en cobaye... t'es le GOAT Riksou !",
+        "C'est bon, j'ai ma dose de fourrière. À tout de suite dehors !"
+    };
+}
