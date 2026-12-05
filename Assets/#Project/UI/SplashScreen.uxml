@@ -22,7 +22,9 @@
 
                 <ui:Label text="AVERTISSEMENT" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(205, 52, 46); font-size: 16px; -unity-font-style: bold; letter-spacing: 6px; margin-bottom: 18px; -unity-text-align: middle-center;" />
 
-                <ui:Label text="Pour une immersion optimale, il est recommandé de jouer avec un casque audio.&#10;Ce jeu contient une atmosphère sombre et des effets sonores brusques." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(235, 231, 220); font-size: 16px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 24px;" />
+                <ui:Label text="Pour une immersion optimale, il est recommandé de jouer avec un casque audio.&#10;Ce jeu contient une atmosphère sombre et des effets sonores brusques." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(235, 231, 220); font-size: 16px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 14px;" />
+
+                <ui:Label text="RISKOUS est conçu pour être vécu d'une seule traite. Quitter la partie réinitialise votre progression." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(210, 204, 192); font-size: 14px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 22px;" />
 
                 <ui:VisualElement style="width: 96px; height: 1px; background-color: rgba(235, 231, 220, 0.24); margin-bottom: 24px;" />
 
