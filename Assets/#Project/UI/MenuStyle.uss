@@ -1,2 +1,19 @@
-:root {
+.menu-button {
+    color: rgba(242, 238, 228, 0.88);
+    -unity-text-align: middle-left;
+    transition-property: color, translate, scale, opacity;
+    transition-duration: 0.16s, 0.16s, 0.12s, 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.menu-button:hover {
+    color: rgb(212, 52, 46);
+    translate: 14px 0;
+    scale: 1.05 1.05;
+}
+
+.menu-button:active {
+    color: rgb(255, 205, 198);
+    translate: 8px 0;
+    scale: 0.94 0.94;
 }
