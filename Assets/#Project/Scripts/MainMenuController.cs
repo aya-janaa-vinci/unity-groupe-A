@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -53,14 +54,14 @@ public class MainMenuController : MonoBehaviour
             Debug.LogError("Bouton introuvable : vérifie que son nom est PlayButton dans UI Builder.");
         }
 
-        Button quitButton = root.Q<Button>("QuitButton");
-        if (quitButton != null)
-        {
-            quitButton.clicked += () => Application.Quit();
-        }
+        Button creditsButton = root.Q<Button>("QuitButton");
+        if (creditsButton != null)
+            {
+                creditsButton.clicked += () => SceneManager.LoadScene("credits_menu_scene");
+            }
         else
-        {
-            Debug.LogError("Bouton introuvable : vérifie que son nom est QuitButton dans UI Builder.");
-        }
+            {
+                Debug.LogError("Bouton introuvable : vérifie que son nom est QuitButton dans UI Builder.");
+            }
     }
 }
