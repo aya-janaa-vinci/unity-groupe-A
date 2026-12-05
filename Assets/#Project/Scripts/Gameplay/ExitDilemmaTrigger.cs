@@ -56,13 +56,27 @@ public class ExitDilemmaTrigger : MonoBehaviour
     {
         if (triggered) return;
         if (!other.CompareTag(PLAYER_TAG)) return;
+        if (cageManager == null || !cageManager.StartCageEscaped) return;
 
-        if (cageManager == null ||
-            !cageManager.StartCageEscaped ||
-            cageManager.DilemmaDone)
+        // Tous les chiens sont deja libres : aucun dilemme
+        if (cageManager.AllDogsFreed)
         {
+            triggered = true;
             return;
         }
+
+        // Au moins 1 chien deja libere avant la sortie : rappel court sans cinematique (Option A)
+        if (cageManager.HasFreedAnyDog)
+        {
+            triggered = true;
+            if (hud == null || !hud.IsDialogueOpen())
+            {
+                cageManager.ShowStillDogsLeftDialogue();
+            }
+            return;
+        }
+
+        if (cageManager.DilemmaDone) return;
 
         triggered = true;
         StartCoroutine(DilemmaSequence());

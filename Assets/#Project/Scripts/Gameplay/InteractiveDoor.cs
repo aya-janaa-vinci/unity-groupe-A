@@ -26,6 +26,8 @@ public class InteractiveDoor : MonoBehaviour
 
     private bool isOpen;
     private bool isPlayerNearby;
+    private bool wasDialogueOpen;
+    private float nextInteractTime;
     private AudioSource audioSource;
 
     private Quaternion closedRotation;
@@ -79,19 +81,40 @@ public class InteractiveDoor : MonoBehaviour
 
         if (!isPlayerNearby) return;
 
+        bool dialogueOpen = hud != null && hud.IsDialogueOpen();
+        if (wasDialogueOpen && !dialogueOpen)
+        {
+            nextInteractTime = Time.time + 0.35f;
+        }
+        wasDialogueOpen = dialogueOpen;
+
+        if (dialogueOpen)
+        {
+            if (hud != null) hud.HidePrompt();
+            return;
+        }
+
         // Certaines portes nécessitent que tous les chiens soient libérés.
         if (requiresAllDogsFreed &&
             (cageManager == null || !cageManager.AllDogsFreed))
         {
             if (hud != null)
-                hud.HidePrompt();
+            {
+                hud.ShowPrompt(
+                    GameTexts.KEY_INTERACT,
+                    GameTexts.PROMPT_DOOR_LOCKED
+                );
 
-            return;
-        }
+                if (Time.time >= nextInteractTime && Input.GetKeyDown(INTERACT_KEY))
+                {
+                    hud.HidePrompt();
+                    hud.ShowDialogue(
+                        GameTexts.SPEAKER_PLAYER,
+                        GameTexts.DLG_DOOR_REQUIRES_DOGS
+                    );
+                }
+            }
 
-        if (hud != null && hud.IsDialogueOpen())
-        {
-            hud.HidePrompt();
             return;
         }
 
@@ -103,7 +126,7 @@ public class InteractiveDoor : MonoBehaviour
             );
         }
 
-        if (Input.GetKeyDown(INTERACT_KEY))
+        if (Time.time >= nextInteractTime && Input.GetKeyDown(INTERACT_KEY))
         {
             isOpen = !isOpen;
             PlayDoorSound();

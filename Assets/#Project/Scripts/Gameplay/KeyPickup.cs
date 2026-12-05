@@ -32,7 +32,11 @@ public class KeyPickup : MonoBehaviour
             if (hud != null)
             {
                 hud.HidePrompt();
-                hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, pickupDialogue);
+                bool cageAlreadySeen = targetCage != null && targetCage.HasBeenExaminedWithoutKey;
+                string contextualDialogue = cageAlreadySeen
+                    ? GameTexts.DLG_KEY_PICKUP_KNOWN
+                    : GameTexts.DLG_KEY_PICKUP_UNKNOWN;
+                hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, contextualDialogue);
             }
 
             Destroy(gameObject);
