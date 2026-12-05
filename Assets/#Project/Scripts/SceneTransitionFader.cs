@@ -192,3 +192,4 @@ public class SceneTransitionFader : MonoBehaviour
         return t < 0.5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) * 0.5f;
     }
 }
+

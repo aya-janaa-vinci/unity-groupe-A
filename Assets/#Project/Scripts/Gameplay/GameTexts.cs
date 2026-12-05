@@ -6,7 +6,7 @@
 public static class GameTexts
 {
     // --- Noms des intervenants ---
-    public const string SPEAKER_PLAYER = "Riksou";
+    public const string SPEAKER_PLAYER = "Moi";
     public const string SPEAKER_FREED_DOG = "Chien libéré";
     public const string SPEAKER_OBJECTIVE = "Objectif";
 
@@ -46,4 +46,15 @@ public static class GameTexts
     public const string PROMPT_CLOSE_DOOR = "Fermer la porte";
     public const string PROMPT_PICKUP_KEY = "Ramasser la clé";
     public const string PROMPT_INSPECT = "Inspecter";
+
+    // --- Variantes aleatoires quand on libere un chien (tirees sans doublon) ---
+    public static readonly string[] FREED_DOG_LINES =
+    {
+        "La rentrée c'est dur, la sortie c'est sûr !",
+        "Enfin libre ! Merci fréro, on se retrouve dehors !",
+        "Deux semaines aux croquettes premier prix... j'en pouvais plus !",
+        "Wouf ! Merci chef, libère les autres qu'on se tire d'ici !",
+        "J'ai cru que j'allais finir en cobaye... t'es le GOAT Riksou !",
+        "C'est bon, j'ai ma dose de fourrière. À tout de suite dehors !"
+    };
 }

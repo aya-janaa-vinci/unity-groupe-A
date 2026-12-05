@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,7 @@ public class CageManager : MonoBehaviour
     [SerializeField] private bool enableDebugCreditsKey = true;
 
     private int freedDogs = 0;
+    private readonly List<string> remainingFreedLines = new List<string>();
 
     public bool StartCageEscaped { get; private set; }
     public bool DilemmaDone { get; private set; }
@@ -84,16 +86,38 @@ public class CageManager : MonoBehaviour
     {
         freedDogs++;
 
+        string chosenLine = (string.IsNullOrEmpty(dogLine) || dogLine == GameTexts.DLG_PRISONER_DEFAULT)
+            ? PickNextFreedDogLine()
+            : dogLine;
+
         if (hud != null)
         {
             hud.UpdateCounter(freedDogs, totalDogsToFree);
-            hud.ShowDialogue(GameTexts.SPEAKER_FREED_DOG, dogLine);
+            hud.ShowDialogue(GameTexts.SPEAKER_FREED_DOG, chosenLine);
 
             if (freedDogs >= totalDogsToFree)
             {
                 hud.ShowObjective(GameTexts.OBJ_ALL_DOGS_FREED);
             }
         }
+    }
+
+    private string PickNextFreedDogLine()
+    {
+        if (GameTexts.FREED_DOG_LINES == null || GameTexts.FREED_DOG_LINES.Length == 0)
+        {
+            return GameTexts.DLG_PRISONER_DEFAULT;
+        }
+
+        if (remainingFreedLines.Count == 0)
+        {
+            remainingFreedLines.AddRange(GameTexts.FREED_DOG_LINES);
+        }
+
+        int index = Random.Range(0, remainingFreedLines.Count);
+        string line = remainingFreedLines[index];
+        remainingFreedLines.RemoveAt(index);
+        return line;
     }
 
     // Lance la scène de crédits

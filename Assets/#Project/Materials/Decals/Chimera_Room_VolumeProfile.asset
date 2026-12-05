@@ -45,7 +45,7 @@ MonoBehaviour:
   intensity:
     <fieldHash>k__BackingField: 1279295568
     m_OverrideState: 1
-    m_Value: 0.38
+    m_Value: 0.48
   smoothness:
     <fieldHash>k__BackingField: 1518645960
     m_OverrideState: 1
@@ -71,11 +71,11 @@ MonoBehaviour:
   postExposure:
     <fieldHash>k__BackingField: -1469790144
     m_OverrideState: 1
-    m_Value: -0.6
+    m_Value: -1.45
   contrast:
     <fieldHash>k__BackingField: -1230439752
     m_OverrideState: 1
-    m_Value: 12
+    m_Value: 18
   colorFilter:
     <fieldHash>k__BackingField: -991089360
     m_OverrideState: 0
