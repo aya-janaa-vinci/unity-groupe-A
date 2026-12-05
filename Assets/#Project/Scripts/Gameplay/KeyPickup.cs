@@ -4,13 +4,11 @@ public class KeyPickup : MonoBehaviour
 {
     private const string PLAYER_TAG = "Player";
     private const KeyCode PICKUP_KEY = KeyCode.E;
-    private const string PICKUP_KEY_LABEL = "E";
-    private const string PLAYER_SPEAKER = "Moi";
 
     [SerializeField] private GameHUDController hud;
     [SerializeField] private InteractiveCage targetCage;
-    [SerializeField] private string promptText = "Ramasser la clé";
-    [SerializeField] private string pickupDialogue = "Une clé rouillée ! Retournons à la porte.";
+    [SerializeField] private string promptText = GameTexts.PROMPT_PICKUP_KEY;
+    [SerializeField] private string pickupDialogue = GameTexts.DLG_KEY_PICKUP;
 
     private bool isPlayerNearby = false;
 
@@ -21,7 +19,7 @@ public class KeyPickup : MonoBehaviour
 
         if (hud != null)
         {
-            hud.ShowPrompt(PICKUP_KEY_LABEL, promptText);
+            hud.ShowPrompt(GameTexts.KEY_INTERACT, promptText);
         }
 
         if (Input.GetKeyDown(PICKUP_KEY))
@@ -34,7 +32,7 @@ public class KeyPickup : MonoBehaviour
             if (hud != null)
             {
                 hud.HidePrompt();
-                hud.ShowDialogue(PLAYER_SPEAKER, pickupDialogue);
+                hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, pickupDialogue);
             }
 
             Destroy(gameObject);
