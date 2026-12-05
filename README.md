@@ -24,11 +24,38 @@ _(Consultables à tout moment en jeu via le menu Pause avec `Échap` ou `P`.)_
 
 ## L'équipe WARM games
 
-- **Walid Zlaiji** — IA du gardien et du scientifique : patrouilles sur NavMesh, détection à la lampe torche et poursuite.
+### Walid Zlaiji — IA du gardien et du scientifique
 
-- **Aya Janaâ** — Level Design & environnements : Refuge (`shelter_scene`), laboratoire, chambre du scientifique, mobilier/décors, portes interactives (`InteractiveDoor`) et cages.
-- **Ranya Houmaid** — Interfaces & introduction : menu principal, menu pause initial et cinématique de fondu d'intro.
-- **Moaze Mobarak** — Gameplay joueur, HUD & intégration finale : contrôleur du chien, mécanique de cages et de libération, HUD & Journal, Game Over, affichage des contrôles in-game dans le Menu Pause, variantes visuelles de chiens prisonniers, props 3D, sound design et système d'ambiance aléatoire, Splash Screen animé WARM games + avertissement, écran de crédits et assemblage de la scène de la version finale du jeu.
+- Patrouilles sur NavMesh
+- Lampe torche 3D, détection et poursuite
+
+### Aya Janaâ — Level Design & environnements
+
+- Refuge, laboratoire, chambre du scientifique et mobilier/décors
+- Portes interactives, restrictions de portes et éclairage
+- Cinématique du dilemme de sortie
+
+### Ranya Houmaid — Interfaces & direction UI
+
+- Design visuel du menu principal
+- Création initiale du menu pause et du fondu d'introduction
+
+### Moaze Mobarak — Gameplay joueur, audio & finition
+
+- Contrôleur du chien
+- Journal des dialogues et informations
+- Variantes visuelles de chiens prisonniers et props 3D
+- Sound design et système d'ambiance aléatoire
+- Splash Screen, écran d'avertissement et écran de crédits
+- Ajout de la musique du menu principal
+
+### Travaux collaboratifs
+
+- **Aya & Moaze** — Assemblage de la scène principale, mécanique et déverrouillage des cages par clé, HUD, caméra 3e personne.
+- **Ranya & Moaze** — Finalisation du menu principal (liaison au jeu), du menu Pause (ajout des contrôles in-game et gestion du curseur) et de la cinématique d'introduction.
+- **Walid & Moaze** — Boucle de capture et écran Game Over, intégration du garde et du NavMesh dans la scène principale.
+- **Aya & Ranya** — Adaptation responsive du menu principal.
+- **Aya & Walid** — Intégration initiale du NavMesh dans la scène prototype.
 
 ## Voix-off
 

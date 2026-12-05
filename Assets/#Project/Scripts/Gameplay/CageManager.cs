@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,16 +13,18 @@ public class CageManager : MonoBehaviour
     [SerializeField] private bool enableDebugCreditsKey = true;
     [SerializeField] private Phase3Director phase3;
     private int freedDogs = 0;
+    private readonly List<string> remainingFreedLines = new List<string>();
 
     public bool StartCageEscaped { get; private set; }
     public bool DilemmaDone { get; private set; }
 
     public bool AllDogsFreed => freedDogs >= totalDogsToFree;
+
     void Start()
     {
         if (hud != null)
         {
-            hud.ShowObjective("Trouver un moyen de sortir de la cage");
+            hud.ShowObjective(GameTexts.OBJ_ESCAPE_START_CAGE);
         }
 
         if (phase3 == null) phase3 = FindFirstObjectByType<Phase3Director>();
@@ -44,8 +47,8 @@ public class CageManager : MonoBehaviour
 
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "Vite, je dois trouver la sortie !");
-            hud.ShowObjective("Trouver la sortie");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_ESCAPED_START_CAGE);
+            hud.ShowObjective(GameTexts.OBJ_FIND_EXIT);
         }
     }
 
@@ -53,7 +56,7 @@ public class CageManager : MonoBehaviour
     {
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "...");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_HESITATION);
         }
     }
 
@@ -66,8 +69,8 @@ public class CageManager : MonoBehaviour
 
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "Je peux pas les laisser pourrir ici...");
-            hud.ShowObjective("Libérer les autres chiens");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_EXIT_DILEMMA);
+            hud.ShowObjective(GameTexts.OBJ_FREE_OTHER_DOGS);
             hud.UpdateCounter(freedDogs, totalDogsToFree);
         }
     }
@@ -77,28 +80,57 @@ public class CageManager : MonoBehaviour
     {
         if (hud != null)
         {
-            hud.ShowDialogue("Moi",
-                "Ne vous inquiétez pas, Riksou à la Riskouss !!");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_RIKSOU_RESCUE);
         }
     }
 
     // Joueur libère un autre chien
+
     public void OnPrisonerDogFreed(string dogLine)
     {
         freedDogs++;
 
+        string chosenLine = (string.IsNullOrEmpty(dogLine) || dogLine == GameTexts.DLG_PRISONER_DEFAULT)
+            ? PickNextFreedDogLine()
+            : dogLine;
+
         if (hud != null)
         {
             hud.UpdateCounter(freedDogs, totalDogsToFree);
-            hud.ShowDialogue("Chien libéré", dogLine);
+            hud.ShowDialogue(GameTexts.SPEAKER_FREED_DOG, chosenLine);
 
             if (freedDogs >= totalDogsToFree)
             {
                 hud.ShowObjective(
-                    "Tous les chiens sont libres, va les retrouver pour vous échapper");
+                    "Tous les chiens sont libres, va les retrouver pour vous échapper"
+                );
             }
-            if (phase3 != null) phase3.OnAllDogsFreed();
         }
+
+        // Démarre la phase 3 uniquement lorsque tous les chiens sont libérés.
+        if (freedDogs >= totalDogsToFree && phase3 != null)
+        {
+            phase3.OnAllDogsFreed();
+        }
+    }
+
+
+    private string PickNextFreedDogLine()
+    {
+        if (GameTexts.FREED_DOG_LINES == null || GameTexts.FREED_DOG_LINES.Length == 0)
+        {
+            return GameTexts.DLG_PRISONER_DEFAULT;
+        }
+
+        if (remainingFreedLines.Count == 0)
+        {
+            remainingFreedLines.AddRange(GameTexts.FREED_DOG_LINES);
+        }
+
+        int index = Random.Range(0, remainingFreedLines.Count);
+        string line = remainingFreedLines[index];
+        remainingFreedLines.RemoveAt(index);
+        return line;
     }
 
     // Lance la scène de crédits
