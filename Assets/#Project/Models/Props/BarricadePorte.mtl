@@ -1,0 +1,13 @@
+newmtl WoodLight
+Ka 0.10 0.045 0.018
+Kd 0.32 0.15 0.055
+Ks 0.03 0.025 0.02
+Ns 8
+illum 2
+
+newmtl WoodDark
+Ka 0.055 0.025 0.012
+Kd 0.18 0.075 0.028
+Ks 0.02 0.018 0.015
+Ns 6
+illum 2
