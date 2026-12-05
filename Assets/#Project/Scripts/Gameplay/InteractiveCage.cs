@@ -28,6 +28,7 @@ public class InteractiveCage : MonoBehaviour
     [SerializeField] private Transform doorTransform;
     [SerializeField] private GameObject lockObject;
     [SerializeField] private GameObject prisonerDog;
+    [SerializeField] private Transform rallyPoint;
 
     [Header("References")]
     [SerializeField] private GameHUDController hud;
@@ -216,13 +217,31 @@ public class InteractiveCage : MonoBehaviour
         {
             if (prisonerDog != null)
             {
-                Destroy(prisonerDog, prisonerDestroyDelay);
+                if(rallyPoint != null)
+                {
+                    StartCoroutine(TeleportPrisonerAfterDelay());
+                }
+                else
+                {
+                    Destroy(prisonerDog, prisonerDestroyDelay);
+                }
+                
             }
 
             if (cageManager != null)
             {
                 cageManager.OnPrisonerDogFreed(prisonerDialogue);
             }
+        }
+    }
+    private IEnumerator TeleportPrisonerAfterDelay()
+    {
+        yield return new WaitForSeconds(prisonerDestroyDelay);
+
+        if (prisonerDog != null && rallyPoint != null)
+        {
+            prisonerDog.transform.SetParent(null);
+            prisonerDog.transform.SetPositionAndRotation(rallyPoint.position, rallyPoint.rotation);
         }
     }
 
