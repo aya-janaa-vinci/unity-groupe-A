@@ -1,7 +1,6 @@
 
 using UnityEngine;
 
-// Porte qui s'ouvre / se ferme avec la touche E quand le joueur est proche.
 public class InteractiveDoor : MonoBehaviour
 {
     private const string PLAYER_TAG = "Player";
@@ -24,9 +23,15 @@ public class InteractiveDoor : MonoBehaviour
 
     [SerializeField] private GameHUDController hud;
 
+    [Header("Conditions d'ouverture")]
+    [SerializeField] private bool requiresAllDogsFreed = false;
+    [SerializeField] private CageManager cageManager;
+
     private bool isOpen;
     private bool isLocked;
     private bool isPlayerNearby;
+    private bool wasDialogueOpen;
+    private float nextInteractTime;
     private AudioSource audioSource;
 
     private Quaternion closedRotation;
@@ -37,13 +42,11 @@ public class InteractiveDoor : MonoBehaviour
         isLocked = startLocked;
     }
 
-    // Verrouille ou déverrouille la porte depuis un autre script.
     public void SetLocked(bool locked)
     {
         isLocked = locked;
     }
 
-    // Ouvre la porte depuis un autre script.
     public void Open()
     {
         if (isOpen) return;
@@ -56,6 +59,9 @@ public class InteractiveDoor : MonoBehaviour
     {
         if (hud == null)
             hud = FindFirstObjectByType<GameHUDController>();
+
+        if (cageManager == null)
+            cageManager = FindFirstObjectByType<CageManager>();
 
         if (doorTransform == null)
             doorTransform = transform;
@@ -97,7 +103,43 @@ public class InteractiveDoor : MonoBehaviour
         );
 
         if (!isPlayerNearby) return;
-        if (hud != null && hud.IsDialogueOpen()) return;
+
+        bool dialogueOpen = hud != null && hud.IsDialogueOpen();
+
+        if (wasDialogueOpen && !dialogueOpen)
+            nextInteractTime = Time.time + 0.35f;
+
+        wasDialogueOpen = dialogueOpen;
+
+        if (dialogueOpen)
+        {
+            if (hud != null)
+                hud.HidePrompt();
+
+            return;
+        }
+
+        // Certaines portes nécessitent que tous les chiens soient libérés.
+        if (requiresAllDogsFreed &&
+            (cageManager == null || !cageManager.AllDogsFreed))
+        {
+            if (hud != null)
+            {
+                hud.ShowPrompt(INTERACT_KEY_LABEL, PROMPT_LOCKED);
+
+                if (Time.time >= nextInteractTime &&
+                    Input.GetKeyDown(INTERACT_KEY))
+                {
+                    hud.HidePrompt();
+                    hud.ShowDialogue(
+                        GameTexts.SPEAKER_PLAYER,
+                        GameTexts.DLG_DOOR_REQUIRES_DOGS
+                    );
+                }
+            }
+
+            return;
+        }
 
         if (hud != null)
         {
@@ -110,7 +152,8 @@ public class InteractiveDoor : MonoBehaviour
 
         if (isLocked) return;
 
-        if (Input.GetKeyDown(INTERACT_KEY))
+        if (Time.time >= nextInteractTime &&
+            Input.GetKeyDown(INTERACT_KEY))
         {
             isOpen = !isOpen;
             PlayDoorSound();
@@ -142,4 +185,3 @@ public class InteractiveDoor : MonoBehaviour
         }
     }
 }
-

@@ -41,9 +41,15 @@ public class InteractiveCage : MonoBehaviour
     private bool isPlayerNearby = false;
     private bool hasKey = false;
     private bool missingKeyDialogueStarted = false;
+    private bool isShowingMissingKeySequence = false;
+    private bool wasDialogueOpen = false;
+    private float nextExamineTime = 0f;
 
     private Quaternion closedRotation;
     private Quaternion openedRotation;
+
+    public bool HasBeenExaminedWithoutKey => missingKeyDialogueStarted;
+    public bool IsUnlocked => isUnlocked;
 
     public void GiveKey()
     {
@@ -78,24 +84,42 @@ public class InteractiveCage : MonoBehaviour
         }
 
         if (!isPlayerNearby) return;
-        if (hud != null && hud.IsDialogueOpen()) return;
 
-        // Cage necessitant une cle
+        bool dialogueOpen = hud != null && hud.IsDialogueOpen();
+        if (wasDialogueOpen && !dialogueOpen)
+        {
+            nextExamineTime = Time.time + 0.35f;
+        }
+        wasDialogueOpen = dialogueOpen;
+
+        if (dialogueOpen || isShowingMissingKeySequence) return;
+
+        // Cage necessitant une cle (sans cle : 1re decouverte puis rappel court si le joueur revient)
         if (requiresKey && !hasKey)
         {
-            if (!missingKeyDialogueStarted && hud != null)
+            if (hud != null)
             {
                 hud.ShowPrompt(
                     GameTexts.KEY_INTERACT,
                     GameTexts.PROMPT_EXAMINE_LOCK
                 );
 
-                if (Input.GetKeyDown(EXAMINE_KEY))
+                if (Time.time >= nextExamineTime && Input.GetKeyDown(EXAMINE_KEY))
                 {
-                    missingKeyDialogueStarted = true;
                     hud.HidePrompt();
 
-                    StartCoroutine(ShowMissingKeyDialogues());
+                    if (!missingKeyDialogueStarted)
+                    {
+                        missingKeyDialogueStarted = true;
+                        StartCoroutine(ShowMissingKeyDialogues());
+                    }
+                    else
+                    {
+                        hud.ShowDialogue(
+                            GameTexts.SPEAKER_PLAYER,
+                            GameTexts.DLG_CAGE_STILL_NEEDS_KEY
+                        );
+                    }
                 }
             }
 
@@ -126,9 +150,19 @@ public class InteractiveCage : MonoBehaviour
         // Affichage de la progression
         if (hud != null)
         {
-            string promptText = isPlayerStartCage
-                ? GameTexts.PROMPT_FORCE_LOCK
-                : GameTexts.PROMPT_FREE_DOG;
+            string promptText;
+            if (isPlayerStartCage)
+            {
+                promptText = GameTexts.PROMPT_FORCE_LOCK;
+            }
+            else if (requiresKey && hasKey)
+            {
+                promptText = GameTexts.PROMPT_UNLOCK_WITH_KEY;
+            }
+            else
+            {
+                promptText = GameTexts.PROMPT_FREE_DOG;
+            }
 
             float ratio = currentProgress / pressesNeeded;
 
@@ -148,6 +182,8 @@ public class InteractiveCage : MonoBehaviour
     private IEnumerator ShowMissingKeyDialogues()
     {
         if (hud == null) yield break;
+
+        isShowingMissingKeySequence = true;
 
         // Premier dialogue
         hud.ShowDialogue(
@@ -170,6 +206,9 @@ public class InteractiveCage : MonoBehaviour
         {
             yield return null;
         }
+
+        nextExamineTime = Time.time + 0.35f;
+        isShowingMissingKeySequence = false;
     }
 
     private void UnlockCage()

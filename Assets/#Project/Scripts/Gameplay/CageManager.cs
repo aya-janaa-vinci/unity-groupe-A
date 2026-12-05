@@ -17,7 +17,8 @@ public class CageManager : MonoBehaviour
 
     public bool StartCageEscaped { get; private set; }
     public bool DilemmaDone { get; private set; }
-
+    public int FreedDogsCount => freedDogs;
+    public bool HasFreedAnyDog => freedDogs > 0;
     public bool AllDogsFreed => freedDogs >= totalDogsToFree;
 
     void Start()
@@ -63,13 +64,28 @@ public class CageManager : MonoBehaviour
     // Première réplique du dilemme
     public void OnExitDilemma()
     {
-        if (DilemmaDone) return;
+        if (DilemmaDone || AllDogsFreed) return;
 
         DilemmaDone = true;
 
         if (hud != null)
         {
             hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_EXIT_DILEMMA);
+            hud.ShowObjective(GameTexts.OBJ_FREE_OTHER_DOGS);
+            hud.UpdateCounter(freedDogs, totalDogsToFree);
+        }
+    }
+
+    // Rappel court si le joueur arrive a la sortie avec 1..N-1 chiens deja liberes
+    public void ShowStillDogsLeftDialogue()
+    {
+        if (AllDogsFreed) return;
+
+        DilemmaDone = true;
+
+        if (hud != null)
+        {
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_EXIT_STILL_DOGS_LEFT);
             hud.ShowObjective(GameTexts.OBJ_FREE_OTHER_DOGS);
             hud.UpdateCounter(freedDogs, totalDogsToFree);
         }
@@ -90,20 +106,41 @@ public class CageManager : MonoBehaviour
     {
         freedDogs++;
 
-        string chosenLine = (string.IsNullOrEmpty(dogLine) || dogLine == GameTexts.DLG_PRISONER_DEFAULT)
-            ? PickNextFreedDogLine()
-            : dogLine;
+        bool wasBeforeDilemma = !DilemmaDone;
+        if (wasBeforeDilemma)
+        {
+            DilemmaDone = true;
+        }
+
+        bool isDefaultLine = string.IsNullOrEmpty(dogLine) || dogLine == GameTexts.DLG_PRISONER_DEFAULT;
+        string chosenLine;
+        if (!isDefaultLine)
+        {
+            chosenLine = dogLine;
+        }
+        else if (AllDogsFreed)
+        {
+            chosenLine = PickLastDogFreedLine();
+        }
+        else
+        {
+            chosenLine = PickNextFreedDogLine();
+        }
 
         if (hud != null)
         {
             hud.UpdateCounter(freedDogs, totalDogsToFree);
             hud.ShowDialogue(GameTexts.SPEAKER_FREED_DOG, chosenLine);
 
-            if (freedDogs >= totalDogsToFree)
+            if (AllDogsFreed)
             {
                 hud.ShowObjective(
                     "Tous les chiens sont libres, va les retrouver pour vous échapper"
                 );
+            }
+            else if (wasBeforeDilemma)
+            {
+                hud.ShowObjective(GameTexts.OBJ_FREE_OTHER_DOGS);
             }
         }
 
@@ -114,6 +151,18 @@ public class CageManager : MonoBehaviour
         }
     }
 
+<<<<<<< HEAD
+=======
+    private string PickLastDogFreedLine()
+    {
+        if (GameTexts.LAST_DOG_FREED_LINES == null || GameTexts.LAST_DOG_FREED_LINES.Length == 0)
+        {
+            return GameTexts.OBJ_ALL_DOGS_FREED;
+        }
+
+        return GameTexts.LAST_DOG_FREED_LINES[Random.Range(0, GameTexts.LAST_DOG_FREED_LINES.Length)];
+    }
+>>>>>>> 0daaf4c1fe86b8029325f0043fd880c5aa3dfcbb
 
     private string PickNextFreedDogLine()
     {

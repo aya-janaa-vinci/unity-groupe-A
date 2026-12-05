@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Permet d'inspecter un objet ou un corps dans le decor avec la touche E
-/// et d'afficher une replique dans le GameHUD existant.
+/// et d'afficher une replique coherente dans le GameHUD existant.
 /// Verifie le meme etage, une distance courte au sol et l'absence de mur entre les deux.
 /// </summary>
 public class InspectableProp : MonoBehaviour
@@ -16,16 +17,45 @@ public class InspectableProp : MonoBehaviour
     [SerializeField] private string promptMessage = GameTexts.PROMPT_INSPECT;
 
     [Header("Dialogue")]
+    [SerializeField] private bool useCorpseSequence = true;
     [SerializeField] private string speakerName = GameTexts.SPEAKER_PLAYER;
     [TextArea(2, 4)]
     [SerializeField] private string dialogueText = GameTexts.DLG_INSPECT_DEFAULT;
 
     private static InspectableProp activeOwner;
     private static float nextInteractTime;
+    private static int discoveredCorpseCount;
+    private static bool sceneHookRegistered;
 
     private GameHUDController hud;
     private Transform playerTransform;
     private bool wasDialogueOpen;
+    private bool alreadyInspected;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        activeOwner = null;
+        nextInteractTime = 0f;
+        discoveredCorpseCount = 0;
+        sceneHookRegistered = false;
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        activeOwner = null;
+        nextInteractTime = 0f;
+        discoveredCorpseCount = 0;
+    }
+
+    private void Awake()
+    {
+        if (!sceneHookRegistered)
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            sceneHookRegistered = true;
+        }
+    }
 
     private void Start()
     {
@@ -69,13 +99,37 @@ public class InspectableProp : MonoBehaviour
             if (activeOwner == this && Time.time >= nextInteractTime && Input.GetKeyDown(KeyCode.E))
             {
                 ReleasePrompt();
-                hud.ShowDialogue(speakerName, dialogueText);
+                hud.ShowDialogue(GetContextualSpeaker(), GetContextualDialogue());
             }
         }
         else if (activeOwner == this)
         {
             ReleasePrompt();
         }
+    }
+
+    private string GetContextualSpeaker()
+    {
+        return useCorpseSequence ? GameTexts.SPEAKER_PLAYER : speakerName;
+    }
+
+    private string GetContextualDialogue()
+    {
+        if (!useCorpseSequence)
+        {
+            return dialogueText;
+        }
+
+        if (alreadyInspected)
+        {
+            return GameTexts.DLG_CORPSE_REPEAT;
+        }
+
+        alreadyInspected = true;
+        discoveredCorpseCount++;
+        return discoveredCorpseCount == 1
+            ? GameTexts.DLG_CORPSE_FIRST
+            : GameTexts.DLG_CORPSE_SECOND;
     }
 
     private bool IsPlayerInValidRange(out float horizDist)
