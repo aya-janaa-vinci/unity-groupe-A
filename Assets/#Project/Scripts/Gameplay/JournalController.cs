@@ -22,7 +22,6 @@ public class JournalController : MonoBehaviour
     private const string FILTER_ALL = "ALL";
     private const string FILTER_DIALOGUE = "DIALOGUE";
     private const string FILTER_INFO = "INFO";
-    private const string EMPTY_JOURNAL_TEXT = "Aucune entrée enregistrée.";
 
     private VisualElement journalOverlay;
     private ScrollView journalList;
@@ -134,7 +133,7 @@ public class JournalController : MonoBehaviour
 
         if (shownCount == 0)
         {
-            Label emptyLabel = new Label(EMPTY_JOURNAL_TEXT);
+            Label emptyLabel = new Label(GameTexts.JOURNAL_EMPTY);
             emptyLabel.style.color = new Color(0.76f, 0.73f, 0.66f, 0.65f);
             emptyLabel.style.fontSize = 15;
             journalList.Add(emptyLabel);

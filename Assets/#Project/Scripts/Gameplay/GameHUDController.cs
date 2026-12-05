@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class GameHUDController : MonoBehaviour
 {
-    private const string OBJECTIVE_LOG_SPEAKER = "Objectif";
     private const KeyCode DIALOGUE_KEY = KeyCode.E;
     private const KeyCode OBJECTIVE_KEY = KeyCode.Tab;
     private const float DIALOGUE_INPUT_DELAY = 0.4f;
@@ -149,7 +148,7 @@ public class GameHUDController : MonoBehaviour
 
         if (journal != null)
         {
-            journal.AddEntry(LogCategory.Info, OBJECTIVE_LOG_SPEAKER, objectiveText);
+            journal.AddEntry(LogCategory.Info, GameTexts.SPEAKER_OBJECTIVE, objectiveText);
         }
 
         hasObjective = true;
@@ -164,7 +163,7 @@ public class GameHUDController : MonoBehaviour
     public void UpdateCounter(int freedCount, int totalCount)
     {
         counterBox.style.display = DisplayStyle.Flex;
-        counterLabel.text = "Chiens libérés : " + freedCount + " / " + totalCount;
+        counterLabel.text = GameTexts.HUD_COUNTER_PREFIX + freedCount + GameTexts.HUD_COUNTER_SEPARATOR + totalCount;
     }
 
     // Version simple (sans barre de progression)

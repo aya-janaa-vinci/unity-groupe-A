@@ -6,9 +6,6 @@ public class InteractiveDoor : MonoBehaviour
 {
     private const string PLAYER_TAG = "Player";
     private const KeyCode INTERACT_KEY = KeyCode.E;
-    private const string INTERACT_KEY_LABEL = "E";
-    private const string PROMPT_OPEN = "Ouvrir la porte";
-    private const string PROMPT_CLOSE = "Fermer la porte";
 
     [Header("Porte")]
     [SerializeField] private Transform doorTransform;
@@ -101,8 +98,8 @@ public class InteractiveDoor : MonoBehaviour
         if (hud != null)
         {
             hud.ShowPrompt(
-                INTERACT_KEY_LABEL,
-                isOpen ? PROMPT_CLOSE : PROMPT_OPEN
+                GameTexts.KEY_INTERACT,
+                isOpen ? GameTexts.PROMPT_CLOSE_DOOR : GameTexts.PROMPT_OPEN_DOOR
             );
         }
 

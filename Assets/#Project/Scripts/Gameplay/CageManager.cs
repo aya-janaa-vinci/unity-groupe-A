@@ -21,7 +21,7 @@ public class CageManager : MonoBehaviour
     {
         if (hud != null)
         {
-            hud.ShowObjective("Trouver un moyen de sortir de la cage");
+            hud.ShowObjective(GameTexts.OBJ_ESCAPE_START_CAGE);
         }
     }
 
@@ -42,8 +42,8 @@ public class CageManager : MonoBehaviour
 
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "Vite, je dois trouver la sortie !");
-            hud.ShowObjective("Trouver la sortie");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_ESCAPED_START_CAGE);
+            hud.ShowObjective(GameTexts.OBJ_FIND_EXIT);
         }
     }
 
@@ -51,7 +51,7 @@ public class CageManager : MonoBehaviour
     {
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "...");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_HESITATION);
         }
     }
 
@@ -64,8 +64,8 @@ public class CageManager : MonoBehaviour
 
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "Je peux pas les laisser pourrir ici...");
-            hud.ShowObjective("Libérer les autres chiens");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_EXIT_DILEMMA);
+            hud.ShowObjective(GameTexts.OBJ_FREE_OTHER_DOGS);
             hud.UpdateCounter(freedDogs, totalDogsToFree);
         }
     }
@@ -75,8 +75,7 @@ public class CageManager : MonoBehaviour
     {
         if (hud != null)
         {
-            hud.ShowDialogue("Moi",
-                "Ne vous inquiétez pas, Riksou à la Riskouss !!");
+            hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, GameTexts.DLG_RIKSOU_RESCUE);
         }
     }
 
@@ -88,12 +87,11 @@ public class CageManager : MonoBehaviour
         if (hud != null)
         {
             hud.UpdateCounter(freedDogs, totalDogsToFree);
-            hud.ShowDialogue("Chien libéré", dogLine);
+            hud.ShowDialogue(GameTexts.SPEAKER_FREED_DOG, dogLine);
 
             if (freedDogs >= totalDogsToFree)
             {
-                hud.ShowObjective(
-                    "Tous les chiens sont libres ! Place à la révolte !");
+                hud.ShowObjective(GameTexts.OBJ_ALL_DOGS_FREED);
             }
         }
     }

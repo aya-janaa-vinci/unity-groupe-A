@@ -6,22 +6,14 @@ public class InteractiveCage : MonoBehaviour
 {
     private const string PLAYER_TAG = "Player";
     private const KeyCode INTERACT_KEY = KeyCode.Space;
-    private const string INTERACT_KEY_LABEL = "SPACE";
     private const float PROGRESS_PER_PRESS = 1f;
     private const float EXTRA_DECAY_AT_END = 1.5f;
     private const KeyCode EXAMINE_KEY = KeyCode.E;
-    private const string EXAMINE_KEY_LABEL = "E";
-    private const string PLAYER_SPEAKER = "Moi";
-    private const string PROMPT_EXAMINE = "Examiner le cadenas";
-    private const string PROMPT_FORCE_LOCK = "Forcer le cadenas";
-    private const string PROMPT_FREE_DOG = "Libérer le chien";
 
     [Header("Cle")]
     [SerializeField] private bool requiresKey = false;
-    [SerializeField] private string missingKeyDialogue =
-        "Hmm, on dirait qu'il faut une clé spéciale pour ouvrir cette cage.";
-    [SerializeField] private string missingKeySecondDialogue =
-        "Où peut-elle bien être ?!";
+    [SerializeField] private string missingKeyDialogue = GameTexts.DLG_CAGE_NEEDS_KEY_1;
+    [SerializeField] private string missingKeySecondDialogue = GameTexts.DLG_CAGE_NEEDS_KEY_2;
 
     [Header("Cage")]
     [SerializeField] private bool isPlayerStartCage = false;
@@ -41,8 +33,7 @@ public class InteractiveCage : MonoBehaviour
     [SerializeField] private float prisonerDestroyDelay = 2.5f;
 
     [Header("Dialogue du chien libere")]
-    [SerializeField] private string prisonerDialogue =
-        "Merci ! Occupe-toi de libérer un autre chien !";
+    [SerializeField] private string prisonerDialogue = GameTexts.DLG_PRISONER_DEFAULT;
 
     private float currentProgress = 0f;
     private bool isUnlocked = false;
@@ -94,8 +85,8 @@ public class InteractiveCage : MonoBehaviour
             if (!missingKeyDialogueStarted && hud != null)
             {
                 hud.ShowPrompt(
-                    EXAMINE_KEY_LABEL,
-                    PROMPT_EXAMINE
+                    GameTexts.KEY_INTERACT,
+                    GameTexts.PROMPT_EXAMINE_LOCK
                 );
 
                 if (Input.GetKeyDown(EXAMINE_KEY))
@@ -135,13 +126,13 @@ public class InteractiveCage : MonoBehaviour
         if (hud != null)
         {
             string promptText = isPlayerStartCage
-                ? PROMPT_FORCE_LOCK
-                : PROMPT_FREE_DOG;
+                ? GameTexts.PROMPT_FORCE_LOCK
+                : GameTexts.PROMPT_FREE_DOG;
 
             float ratio = currentProgress / pressesNeeded;
 
             hud.ShowPrompt(
-                INTERACT_KEY_LABEL,
+                GameTexts.KEY_SPACE,
                 promptText,
                 ratio
             );
@@ -159,7 +150,7 @@ public class InteractiveCage : MonoBehaviour
 
         // Premier dialogue
         hud.ShowDialogue(
-            PLAYER_SPEAKER,
+            GameTexts.SPEAKER_PLAYER,
             missingKeyDialogue
         );
 
@@ -170,7 +161,7 @@ public class InteractiveCage : MonoBehaviour
 
         // Deuxieme dialogue
         hud.ShowDialogue(
-            PLAYER_SPEAKER,
+            GameTexts.SPEAKER_PLAYER,
             missingKeySecondDialogue
         );
 
