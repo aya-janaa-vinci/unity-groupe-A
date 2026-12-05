@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class MainMenuController : MonoBehaviour
 {
     private const string GAME_SCENE_NAME = "main_game";
+    [SerializeField] private AudioClip playClickSound;
 
     private PanelRenderer panelRenderer;
     private int uiVersion = -1;
@@ -16,6 +16,12 @@ public class MainMenuController : MonoBehaviour
         UnityEngine.Cursor.visible = true;
 
         panelRenderer = GetComponent<PanelRenderer>();
+        if (panelRenderer == null)
+        {
+            Debug.LogError("Panel Renderer introuvable sur l'objet du menu.");
+            return;
+        }
+
         panelRenderer.RegisterUIReloadCallback(OnUIReload);
     }
 
@@ -33,13 +39,28 @@ public class MainMenuController : MonoBehaviour
         uiVersion = version;
 
         Button playButton = root.Q<Button>("PlayButton");
-
-        if (playButton == null)
+        if (playButton != null)
         {
-            Debug.LogError("Bouton introuvable : vérifie que son nom est bien PlayButton dans UI Builder.");
-            return;
+            playButton.clicked += () =>
+            {
+                playButton.style.color = new StyleColor(new Color(1f, 0.85f, 0.82f, 1f));
+                playButton.style.scale = new Scale(new Vector3(0.94f, 0.94f, 1f));
+                SceneTransitionFader.LoadScene(GAME_SCENE_NAME, playClickSound, root);
+            };
+        }
+        else
+        {
+            Debug.LogError("Bouton introuvable : vérifie que son nom est PlayButton dans UI Builder.");
         }
 
-        playButton.clicked += () => SceneManager.LoadScene(GAME_SCENE_NAME);
+        Button quitButton = root.Q<Button>("QuitButton");
+        if (quitButton != null)
+        {
+            quitButton.clicked += () => Application.Quit();
+        }
+        else
+        {
+            Debug.LogError("Bouton introuvable : vérifie que son nom est QuitButton dans UI Builder.");
+        }
     }
 }
