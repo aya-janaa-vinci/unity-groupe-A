@@ -222,6 +222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8690feb52c70b0b4db83200ce2de8df8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+  playClickSound: {fileID: 8300000, guid: 1a2b3c4d5e6f40718a9b0c1d2e3f4013, type: 3}
 --- !u!1 &640269544
 GameObject:
   m_ObjectHideFlags: 0
