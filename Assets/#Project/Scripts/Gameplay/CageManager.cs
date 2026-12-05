@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,10 +9,14 @@ public class CageManager : MonoBehaviour
 
     [SerializeField] private GameHUDController hud;
     [SerializeField] private int totalDogsToFree = 3;
-    [SerializeField] private bool enableDebugCreditsKey = true; // Mettre sur false avant la remise finale
+    [SerializeField] private bool enableDebugCreditsKey = true;
 
     private int freedDogs = 0;
 
+    public bool StartCageEscaped { get; private set; }
+    public bool DilemmaDone { get; private set; }
+
+    public bool AllDogsFreed => freedDogs >= totalDogsToFree;
     void Start()
     {
         if (hud != null)
@@ -22,25 +27,60 @@ public class CageManager : MonoBehaviour
 
     void Update()
     {
-        // Touche C temporaire pour tester l'ecran de credits depuis main_game
-        if (enableDebugCreditsKey && Time.timeScale > 0f && Input.GetKeyDown(DEBUG_CREDITS_KEY))
+        if (enableDebugCreditsKey &&
+            Time.timeScale > 0f &&
+            Input.GetKeyDown(DEBUG_CREDITS_KEY))
         {
             LoadCredits();
         }
     }
 
-    // Joueur casse le cadenas de sa propre cage 
+    // Joueur casse le cadenas de sa propre cage
     public void OnPlayerEscapedStartCage()
+    {
+        StartCageEscaped = true;
+
+        if (hud != null)
+        {
+            hud.ShowDialogue("Moi", "Vite, je dois trouver la sortie !");
+            hud.ShowObjective("Trouver la sortie");
+        }
+    }
+
+    public void ShowHesitationDialogue()
     {
         if (hud != null)
         {
-            hud.ShowDialogue("Moi", "Enfin libre... Mais j'entends d'autres chiens qui pleurent. Je ne peux pas les laisser ici !");
+            hud.ShowDialogue("Moi", "...");
+        }
+    }
+
+    // Première réplique du dilemme
+    public void OnExitDilemma()
+    {
+        if (DilemmaDone) return;
+
+        DilemmaDone = true;
+
+        if (hud != null)
+        {
+            hud.ShowDialogue("Moi", "Je peux pas les laisser pourrir ici...");
             hud.ShowObjective("Libérer les autres chiens");
             hud.UpdateCounter(freedDogs, totalDogsToFree);
         }
     }
 
-    // Joueur libère un autre chien 
+    // Deuxième réplique après avoir appuyé sur E
+    public void ShowRiskoussDialogue()
+    {
+        if (hud != null)
+        {
+            hud.ShowDialogue("Moi",
+                "Ne vous inquiétez pas, Riksou à la Riskouss !!");
+        }
+    }
+
+    // Joueur libère un autre chien
     public void OnPrisonerDogFreed(string dogLine)
     {
         freedDogs++;
@@ -52,17 +92,19 @@ public class CageManager : MonoBehaviour
 
             if (freedDogs >= totalDogsToFree)
             {
-                hud.ShowObjective("Tous les chiens sont libres ! Place à la révolte !");
+                hud.ShowObjective(
+                    "Tous les chiens sont libres ! Place à la révolte !");
             }
         }
     }
 
-    // Lance la scene de credits de fin (appelable a la fin du jeu ou via la touche debug C)
+    // Lance la scène de crédits
     public void LoadCredits()
     {
         Time.timeScale = 1f;
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         UnityEngine.Cursor.visible = true;
+
         SceneManager.LoadScene(CREDITS_SCENE_NAME);
     }
 }
