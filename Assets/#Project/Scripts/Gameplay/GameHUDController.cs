@@ -20,6 +20,12 @@ public class GameHUDController : MonoBehaviour
     private const float PUNCH_DURATION = 0.09f;
     private const float SHOCKWAVE_DURATION = 0.22f;
 
+    // Parametres du marqueur HUD vers la cachette
+    private const float WAYPOINT_CANVAS_SIZE = 44f;
+    private const float WAYPOINT_EDGE_MARGIN = 58f;
+    private const float WAYPOINT_WORLD_Y_OFFSET = 1.35f;
+    private const float WAYPOINT_FLOOR_THRESHOLD = 2.2f;
+
     [SerializeField] private float objectiveDisplayDuration = 5f;
     [SerializeField] private float lettersPerSecond = 40f;
     [SerializeField] private bool enableSpamSfx = true;
@@ -31,6 +37,20 @@ public class GameHUDController : MonoBehaviour
 
     private VisualElement counterBox;
     private Label counterLabel;
+
+    private VisualElement hudRoot;
+    private VisualElement waypointMarker;
+    private VisualElement waypointCanvas;
+    private Label waypointTitleLabel;
+    private Label waypointDistanceLabel;
+
+    // Etat du marqueur HUD vers la cachette
+    private bool waypointActive;
+    private Transform waypointTarget;
+    private Transform playerTransform;
+    private bool waypointOffscreen;
+    private float waypointAngleRad;
+    private float waypointPulsePhase;
 
     private VisualElement promptBox;
     private Label promptLabel;
@@ -78,12 +98,24 @@ public class GameHUDController : MonoBehaviour
         journal = GetComponent<JournalController>();
 
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+        hudRoot = root.Q<VisualElement>("HudRoot") ?? root;
 
         objectiveBox = root.Q<VisualElement>("ObjectiveBox");
         objectiveLabel = root.Q<Label>("ObjectiveLabel");
 
         counterBox = root.Q<VisualElement>("CounterBox");
         counterLabel = root.Q<Label>("CounterLabel");
+
+        waypointMarker = root.Q<VisualElement>("WaypointMarker");
+        waypointCanvas = root.Q<VisualElement>("WaypointCanvas");
+        waypointTitleLabel = root.Q<Label>("WaypointTitleLabel");
+        waypointDistanceLabel = root.Q<Label>("WaypointDistanceLabel");
+
+        if (waypointCanvas != null)
+        {
+            waypointCanvas.generateVisualContent -= OnGenerateWaypointVisualContent;
+            waypointCanvas.generateVisualContent += OnGenerateWaypointVisualContent;
+        }
 
         promptBox = root.Q<VisualElement>("PromptBox");
         promptLabel = root.Q<Label>("PromptLabel");
@@ -111,6 +143,7 @@ public class GameHUDController : MonoBehaviour
         counterBox.style.display = DisplayStyle.None;
         promptBox.style.display = DisplayStyle.None;
         dialogueBox.style.display = DisplayStyle.None;
+        if (waypointMarker != null) waypointMarker.style.display = DisplayStyle.None;
     }
 
     void OnDisable()
@@ -118,6 +151,10 @@ public class GameHUDController : MonoBehaviour
         if (promptRingCanvas != null)
         {
             promptRingCanvas.generateVisualContent -= OnGenerateRingVisualContent;
+        }
+        if (waypointCanvas != null)
+        {
+            waypointCanvas.generateVisualContent -= OnGenerateWaypointVisualContent;
         }
     }
 
@@ -163,6 +200,9 @@ public class GameHUDController : MonoBehaviour
 
         // 2b. Animation du QTE "2. Anneau" (punch touche, shockwave, micro-shake)
         UpdatePromptRingEffects();
+
+        // 2c. Marqueur HUD vers la cachette des chiens
+        UpdateHideoutWaypoint();
 
         // 3. Animation du dialogue 
         if (isDialogueOpen)
@@ -218,6 +258,9 @@ public class GameHUDController : MonoBehaviour
         {
             keepObjectiveVisible = true;
         }
+
+        // Gestion automatique du marqueur HUD vers la cachette des chiens
+        UpdateWaypointTriggerFromObjective(objectiveText);
 
         hasObjective = true;
         objectiveLabel.text = objectiveText;
@@ -571,5 +614,235 @@ public class GameHUDController : MonoBehaviour
         dialogueLabel.text = "";
         continueHint.style.visibility = Visibility.Hidden;
         dialogueBox.style.display = DisplayStyle.Flex;
+    }
+
+    // --- Marqueur HUD directionnel vers la cachette des chiens ---
+    public void SetHideoutWaypointActive(bool active)
+    {
+        waypointActive = active;
+        if (active)
+        {
+            ResolveWaypointTargets();
+        }
+        else if (waypointMarker != null)
+        {
+            waypointMarker.style.display = DisplayStyle.None;
+        }
+    }
+
+    private void UpdateWaypointTriggerFromObjective(string objectiveText)
+    {
+        if (string.IsNullOrEmpty(objectiveText)) return;
+
+        bool isHideoutObjective =
+            objectiveText.IndexOf("cachette", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            objectiveText.IndexOf("retrouver", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+        bool isPostHideoutObjective =
+            objectiveText.IndexOf("escalier", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            objectiveText.IndexOf("porte de sortie", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            objectiveText.IndexOf("sortir", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            objectiveText.IndexOf("libert", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+        if (isHideoutObjective)
+        {
+            SetHideoutWaypointActive(true);
+        }
+        else if (isPostHideoutObjective)
+        {
+            SetHideoutWaypointActive(false);
+        }
+    }
+
+    private void ResolveWaypointTargets()
+    {
+        if (waypointTarget == null)
+        {
+            GameObject triggerGo = GameObject.Find("Trigger_Hideout");
+            if (triggerGo != null)
+            {
+                waypointTarget = triggerGo.transform;
+            }
+            else
+            {
+                GameObject rallyGo = GameObject.Find("Dogs_RallyPoint1");
+                if (rallyGo != null) waypointTarget = rallyGo.transform;
+            }
+        }
+
+        if (playerTransform == null)
+        {
+            var dog = FindAnyObjectByType<DogController>();
+            if (dog != null) playerTransform = dog.transform;
+        }
+    }
+
+    private void UpdateHideoutWaypoint()
+    {
+        if (waypointMarker == null) return;
+
+        if (!waypointActive || isDialogueOpen)
+        {
+            waypointMarker.style.display = DisplayStyle.None;
+            return;
+        }
+
+        if (waypointTarget == null) ResolveWaypointTargets();
+        Camera cam = Camera.main;
+        if (waypointTarget == null || cam == null || hudRoot == null)
+        {
+            waypointMarker.style.display = DisplayStyle.None;
+            return;
+        }
+
+        float panelW = hudRoot.resolvedStyle.width;
+        float panelH = hudRoot.resolvedStyle.height;
+        if (float.IsNaN(panelW) || float.IsNaN(panelH) || panelW < 10f || panelH < 10f)
+        {
+            return;
+        }
+
+        Vector3 targetWorld = waypointTarget.position + Vector3.up * WAYPOINT_WORLD_Y_OFFSET;
+        Vector3 refPos = playerTransform != null ? playerTransform.position : cam.transform.position;
+        float distMeters = Vector3.Distance(refPos, waypointTarget.position);
+
+        if (distMeters < 1.8f)
+        {
+            waypointMarker.style.display = DisplayStyle.None;
+            return;
+        }
+
+        Vector3 local = cam.transform.InverseTransformPoint(targetWorld);
+        float px;
+        float py;
+        bool isOffscreen = false;
+
+        if (local.z > 0.05f)
+        {
+            Vector3 vp = cam.WorldToViewportPoint(targetWorld);
+            px = vp.x * panelW;
+            py = (1f - vp.y) * panelH;
+
+            if (px < WAYPOINT_EDGE_MARGIN || px > panelW - WAYPOINT_EDGE_MARGIN ||
+                py < WAYPOINT_EDGE_MARGIN || py > panelH - WAYPOINT_EDGE_MARGIN)
+            {
+                isOffscreen = true;
+            }
+        }
+        else
+        {
+            isOffscreen = true;
+            px = panelW * 0.5f;
+            py = panelH * 0.5f;
+        }
+
+        if (isOffscreen)
+        {
+            Vector2 dir = new Vector2(local.x, -local.y);
+            if (dir.sqrMagnitude < 0.0001f) dir = Vector2.down;
+            dir.Normalize();
+
+            float halfW = Mathf.Max(10f, panelW * 0.5f - WAYPOINT_EDGE_MARGIN);
+            float halfH = Mathf.Max(10f, panelH * 0.5f - WAYPOINT_EDGE_MARGIN);
+            float tx = Mathf.Abs(dir.x) > 0.0001f ? halfW / Mathf.Abs(dir.x) : float.MaxValue;
+            float ty = Mathf.Abs(dir.y) > 0.0001f ? halfH / Mathf.Abs(dir.y) : float.MaxValue;
+            float tEdge = Mathf.Min(tx, ty);
+
+            px = panelW * 0.5f + dir.x * tEdge;
+            py = panelH * 0.5f + dir.y * tEdge;
+            waypointAngleRad = Mathf.Atan2(dir.y, dir.x);
+        }
+
+        waypointOffscreen = isOffscreen;
+        waypointPulsePhase += Time.deltaTime * 3.4f;
+
+        waypointMarker.style.display = DisplayStyle.Flex;
+        waypointMarker.style.left = px;
+        waypointMarker.style.top = py;
+
+        if (waypointTitleLabel != null)
+        {
+            waypointTitleLabel.text = "CACHETTE";
+        }
+        if (waypointDistanceLabel != null)
+        {
+            float deltaY = waypointTarget.position.y - refPos.y;
+            string floorHint = deltaY > WAYPOINT_FLOOR_THRESHOLD ? " ▲" : (deltaY < -WAYPOINT_FLOOR_THRESHOLD ? " ▼" : "");
+            waypointDistanceLabel.text = $"{Mathf.RoundToInt(distMeters)} m{floorHint}";
+        }
+
+        if (waypointCanvas != null)
+        {
+            waypointCanvas.MarkDirtyRepaint();
+        }
+    }
+
+    private void OnGenerateWaypointVisualContent(MeshGenerationContext mgc)
+    {
+        if (!waypointActive) return;
+
+        Painter2D painter = mgc.painter2D;
+        Vector2 c = new Vector2(WAYPOINT_CANVAS_SIZE * 0.5f, WAYPOINT_CANVAS_SIZE * 0.5f);
+        float pulse = 0.5f + 0.5f * Mathf.Sin(waypointPulsePhase);
+
+        Color crimson = new Color(230f / 255f, 82f / 255f, 73f / 255f, 1f);
+        Color bone = new Color(245f / 255f, 239f / 255f, 224f / 255f, 0.95f);
+
+        // 1. Onde pulsante douce autour du marqueur
+        float ringRadius = Mathf.Lerp(11f, 19.5f, pulse);
+        float ringAlpha = Mathf.Lerp(0.55f, 0.08f, pulse);
+        painter.lineWidth = 2f;
+        painter.strokeColor = new Color(crimson.r, crimson.g, crimson.b, ringAlpha);
+        painter.BeginPath();
+        painter.Arc(c, ringRadius, Angle.Degrees(0f), Angle.Degrees(360f));
+        painter.Stroke();
+
+        if (waypointOffscreen)
+        {
+            // 2a. Hors champ : fleche directionnelle rotative pointant vers la cachette
+            Vector2 fwd = new Vector2(Mathf.Cos(waypointAngleRad), Mathf.Sin(waypointAngleRad));
+            Vector2 right = new Vector2(-fwd.y, fwd.x);
+
+            Vector2 tip = c + fwd * 14f;
+            Vector2 leftWing = c - fwd * 7f - right * 9f;
+            Vector2 notch = c - fwd * 3f;
+            Vector2 rightWing = c - fwd * 7f + right * 9f;
+
+            painter.fillColor = crimson;
+            painter.BeginPath();
+            painter.MoveTo(tip);
+            painter.LineTo(leftWing);
+            painter.LineTo(notch);
+            painter.LineTo(rightWing);
+            painter.ClosePath();
+            painter.Fill();
+
+            painter.lineWidth = 1.6f;
+            painter.strokeColor = bone;
+            painter.Stroke();
+        }
+        else
+        {
+            // 2b. A l'ecran : losange horreur cramoisi + contour os
+            float r = 9.5f;
+            painter.fillColor = crimson;
+            painter.BeginPath();
+            painter.MoveTo(c + new Vector2(0f, -r));
+            painter.LineTo(c + new Vector2(r, 0f));
+            painter.LineTo(c + new Vector2(0f, r));
+            painter.LineTo(c + new Vector2(-r, 0f));
+            painter.ClosePath();
+            painter.Fill();
+
+            painter.lineWidth = 1.8f;
+            painter.strokeColor = bone;
+            painter.Stroke();
+
+            // Petit point central blanc os
+            painter.fillColor = bone;
+            painter.BeginPath();
+            painter.Arc(c, 2.5f, Angle.Degrees(0f), Angle.Degrees(360f));
+            painter.Fill();
+        }
     }
 }
