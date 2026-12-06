@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/#Project/Scenes/credits_scene.unity
     guid: 8b4c0e6a3d1f4927c5e8a1b4d3f6a247
+  - enabled: 1
+    path: Assets/#Project/Scenes/credit_menu_scene.unity
+    guid: ed9fbaf980cecf74593182c3639efc4b
   m_configObjects: {}
