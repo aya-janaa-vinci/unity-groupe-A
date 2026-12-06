@@ -322,6 +322,7 @@ public class Phase3Director : MonoBehaviour
             if (a.dog == null) continue;
             a.dog.SetParent(null, true);
             a.dog.rotation = Quaternion.Euler(0f, a.dog.eulerAngles.y, 0f);
+            if (a.animator != null) a.animator.enabled = true;
         }
     }
 
@@ -376,8 +377,11 @@ public class Phase3Director : MonoBehaviour
     {
         NavMeshAgent agent = enemy.GetComponentInChildren<NavMeshAgent>();
         if (agent != null) agent.enabled = false;
-        Animator anim = enemy.GetComponentInChildren<Animator>();
-        if (anim != null) anim.enabled = false;
+        foreach (Animator anim in enemy.GetComponentsInChildren<Animator>())
+        {
+            if (IsAllyAnimator(anim)) continue;
+            anim.enabled = false;
+        }
 
         Quaternion from = enemy.rotation;
         Quaternion to = from * Quaternion.Euler(-90f, 0f, 0f);
@@ -400,6 +404,17 @@ public class Phase3Director : MonoBehaviour
         }
 
         koCount--;
+    }
+
+    private bool IsAllyAnimator(Animator anim)
+    {
+        if (anim == null) return false;
+        foreach (AllyDog a in allies)
+        {
+            if (a.animator == anim) return true;
+            if (a.dog != null && anim.transform.IsChildOf(a.dog)) return true;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ étape 4 : devant la porte
