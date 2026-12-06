@@ -7981,9 +7981,9 @@ MonoBehaviour:
   guardFlashlightBeam: {fileID: 1984726204}
   enemyScriptsToDisable:
   - {fileID: 748165729}
-  guardDoorPoint: {fileID: 0}
-  directorDoorPoint: {fileID: 0}
-  directorSnoreAudio: {fileID: 0}
+  guardDoorPoint: {fileID: 1164538945}
+  directorDoorPoint: {fileID: 1179282439}
+  directorSnoreAudio: {fileID: 1151142374}
   confrontationSlots:
   - {fileID: 431219759}
   - {fileID: 1714614307}
@@ -7994,9 +7994,11 @@ MonoBehaviour:
   alarmObjects:
   - {fileID: 1270585085}
   alarmAudio: {fileID: 1270585084}
-  fallSound: {fileID: 0}
+  fallSound: {fileID: 8300000, guid: 0688e22eaf4b5a442b2c5d43ff872823, type: 3}
   fallVolume: 1
-  exitDoors: []
+  exitDoors:
+  - {fileID: 8322140861458209794}
+  - {fileID: 110881669}
   victorySceneName: credits_scene
   onEscaped:
     m_PersistentCalls:
