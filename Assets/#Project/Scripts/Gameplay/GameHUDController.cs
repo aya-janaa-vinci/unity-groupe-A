@@ -59,6 +59,7 @@ public class GameHUDController : MonoBehaviour
     // Timer pour cacher l'objectif après n secondes
     private float objectiveTimer;
     private bool hasObjective;
+    private bool keepObjectiveVisible;
     private float objectiveOpacity = 0f;
 
     // État du texte lettre par lettre
@@ -140,21 +141,24 @@ public class GameHUDController : MonoBehaviour
             objectiveTimer = objectiveDisplayDuration;
         }
 
-        // 2. Compte à rebours puis fondu progressif (fade-out)
-        if (objectiveTimer > 0f)
+        // 2. Compte à rebours puis fondu progressif (fade-out), sauf en mode persistant (dès "Descendre les escaliers")
+        if (!keepObjectiveVisible)
         {
-            objectiveTimer -= Time.deltaTime;
-        }
-        else if (objectiveOpacity > 0f)
-        {
-            objectiveOpacity -= Time.deltaTime / OBJECTIVE_FADE_DURATION;
-            if (objectiveOpacity <= 0f)
+            if (objectiveTimer > 0f)
             {
-                objectiveOpacity = 0f;
-                objectiveBox.style.display = DisplayStyle.None;
+                objectiveTimer -= Time.deltaTime;
             }
-            objectiveBox.style.opacity = objectiveOpacity;
-}
+            else if (objectiveOpacity > 0f)
+            {
+                objectiveOpacity -= Time.deltaTime / OBJECTIVE_FADE_DURATION;
+                if (objectiveOpacity <= 0f)
+                {
+                    objectiveOpacity = 0f;
+                    objectiveBox.style.display = DisplayStyle.None;
+                }
+                objectiveBox.style.opacity = objectiveOpacity;
+            }
+        }
 
 
         // 2b. Animation du QTE "2. Anneau" (punch touche, shockwave, micro-shake)
@@ -197,10 +201,22 @@ public class GameHUDController : MonoBehaviour
 
     public void ShowObjective(string objectiveText)
     {
+        ShowObjective(objectiveText, false);
+    }
 
+    public void ShowObjective(string objectiveText, bool persistent)
+    {
         if (journal != null)
         {
             journal.AddEntry(LogCategory.Info, GameTexts.SPEAKER_OBJECTIVE, objectiveText);
+        }
+
+        // A partir de "Descendre les escaliers", l'objectif reste affiche en continu pour toute la suite
+        if (persistent ||
+            (!string.IsNullOrEmpty(objectiveText) &&
+             objectiveText.IndexOf("escalier", System.StringComparison.OrdinalIgnoreCase) >= 0))
+        {
+            keepObjectiveVisible = true;
         }
 
         hasObjective = true;
@@ -209,7 +225,6 @@ public class GameHUDController : MonoBehaviour
         objectiveBox.style.opacity = objectiveOpacity;
         objectiveBox.style.display = DisplayStyle.Flex;
         objectiveTimer = objectiveDisplayDuration;
-
     }
 
     public void UpdateCounter(int freedCount, int totalCount)
