@@ -10,8 +10,9 @@ public class SplashScreenController : MonoBehaviour
     private const float LOGO_FADE_OUT = 0.45f;
     private const float PAUSE_BETWEEN_PHASES = 0.15f;
     private const float DISCLAIMER_FADE_IN = 0.7f;
-    private const float DISCLAIMER_HOLD = 2.6f;
     private const float DISCLAIMER_FADE_OUT = 0.6f;
+    private const float DISCLAIMER_INPUT_LOCK = 0.35f;
+    private const float HINT_PULSE_SPEED = 2.4f;
     private const float SKIP_LOCK_DURATION = 0.4f;
     private const float MAX_FRAME_DELTA = 0.05f;
     private const float UI_SCALE = 0.65f;
@@ -38,12 +39,15 @@ public class SplashScreenController : MonoBehaviour
     private VisualElement layerA;
     private VisualElement layerR;
     private VisualElement layerGames;
+    private Label disclaimerSkipHint;
 
     private SplashPhase phase = SplashPhase.Warmup;
     private float phaseElapsed;
     private float totalElapsed;
     private int warmupFrames;
     private float initialVolume = 0.85f;
+    private bool disclaimerExiting;
+    private float disclaimerExitElapsed;
 
     private void OnEnable()
     {
@@ -59,11 +63,14 @@ public class SplashScreenController : MonoBehaviour
         layerA = root.Q<VisualElement>("LayerA");
         layerR = root.Q<VisualElement>("LayerR");
         layerGames = root.Q<VisualElement>("LayerGames");
+        disclaimerSkipHint = root.Q<Label>("DisclaimerSkipHint");
 
         phase = SplashPhase.Warmup;
         phaseElapsed = 0f;
         totalElapsed = 0f;
         warmupFrames = 0;
+        disclaimerExiting = false;
+        disclaimerExitElapsed = 0f;
 
         if (logoStage != null)
         {
@@ -105,7 +112,15 @@ public class SplashScreenController : MonoBehaviour
         float dt = Mathf.Min(Time.unscaledDeltaTime, MAX_FRAME_DELTA);
         totalElapsed += dt;
 
-        if (allowSkip && totalElapsed >= SKIP_LOCK_DURATION && (Input.anyKeyDown || Input.GetMouseButtonDown(0)))
+        if (phase == SplashPhase.Disclaimer)
+        {
+            if (!disclaimerExiting && phaseElapsed >= DISCLAIMER_INPUT_LOCK && (Input.anyKeyDown || Input.GetMouseButtonDown(0)))
+            {
+                disclaimerExiting = true;
+                disclaimerExitElapsed = 0f;
+            }
+        }
+        else if (allowSkip && totalElapsed >= SKIP_LOCK_DURATION && (Input.anyKeyDown || Input.GetMouseButtonDown(0)))
         {
             LoadNextScene();
             return;
@@ -168,6 +183,8 @@ public class SplashScreenController : MonoBehaviour
     {
         phase = SplashPhase.Disclaimer;
         phaseElapsed = 0f;
+        disclaimerExiting = false;
+        disclaimerExitElapsed = 0f;
 
         if (disclaimerStage != null)
         {
@@ -188,31 +205,51 @@ public class SplashScreenController : MonoBehaviour
     {
         phaseElapsed += dt;
 
-        float fadeOutStart = DISCLAIMER_FADE_IN + DISCLAIMER_HOLD;
-        float totalDisclaimer = fadeOutStart + DISCLAIMER_FADE_OUT;
-
         float opacity;
-        if (phaseElapsed < DISCLAIMER_FADE_IN)
+        if (disclaimerExiting)
         {
-            opacity = Mathf.Clamp01(phaseElapsed / DISCLAIMER_FADE_IN);
-        }
-        else if (phaseElapsed < fadeOutStart)
-        {
-            opacity = 1f;
-        }
-        else
-        {
-            opacity = 1f - Mathf.Clamp01((phaseElapsed - fadeOutStart) / DISCLAIMER_FADE_OUT);
+            disclaimerExitElapsed += dt;
+            float fadeOut = Mathf.Clamp01(disclaimerExitElapsed / DISCLAIMER_FADE_OUT);
+            opacity = 1f - fadeOut;
+
+            if (splashAudioSource != null && splashAudioSource.isPlaying)
+            {
+                splashAudioSource.volume = disclaimerVolume * opacity;
+            }
+
+            if (disclaimerStage != null)
+            {
+                disclaimerStage.style.opacity = opacity;
+            }
+            if (disclaimerSkipHint != null)
+            {
+                disclaimerSkipHint.style.opacity = 0f;
+            }
+
+            if (fadeOut >= 1f)
+            {
+                LoadNextScene();
+            }
+            return;
         }
 
+        opacity = Mathf.Clamp01(phaseElapsed / DISCLAIMER_FADE_IN);
         if (disclaimerStage != null)
         {
             disclaimerStage.style.opacity = opacity;
         }
 
-        if (phaseElapsed >= totalDisclaimer)
+        if (disclaimerSkipHint != null)
         {
-            LoadNextScene();
+            if (phaseElapsed >= DISCLAIMER_FADE_IN)
+            {
+                float pulse = 0.35f + 0.45f * (0.5f + 0.5f * Mathf.Sin((phaseElapsed - DISCLAIMER_FADE_IN) * HINT_PULSE_SPEED));
+                disclaimerSkipHint.style.opacity = pulse;
+            }
+            else
+            {
+                disclaimerSkipHint.style.opacity = 0f;
+            }
         }
     }
 

@@ -32,6 +32,8 @@
 
                 <ui:Label text="© 2026 WARM games. Tous droits réservés.  •  Propulsé par Unity." style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); color: rgb(118, 113, 103); font-size: 12px; letter-spacing: 2px; -unity-text-align: middle-center;" />
             </ui:VisualElement>
+
+            <ui:Label name="DisclaimerSkipHint" picking-mode="Ignore" text="Appuyez sur une touche pour continuer" style="-unity-font-definition: url(&quot;project://database/Assets/%23Project/UI/fonts/CourierPrime-Regular.ttf?fileID=12800000&amp;guid=c4a9e7b13f824d6ea1c509f82b7d4e12&amp;type=3#CourierPrime-Regular&quot;); position: absolute; bottom: 30px; left: 0; right: 0; color: rgb(186, 180, 166); font-size: 12px; letter-spacing: 3px; -unity-text-align: middle-center; opacity: 0;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
