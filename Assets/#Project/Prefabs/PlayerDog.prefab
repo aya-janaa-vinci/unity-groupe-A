@@ -136,6 +136,13 @@ MonoBehaviour:
   rotationSpeed: 10
   stepHeight: 0.38
   stepSmooth: 3
+  barkClips:
+  - {fileID: 8300000, guid: 9c8d6ae024049ee46946b8eeb40154d8, type: 3}
+  - {fileID: 8300000, guid: 126f79954db0bdf4d97614f3303ff95b, type: 3}
+  - {fileID: 8300000, guid: 73360e089e4f8c245818da454c410bfb, type: 3}
+  - {fileID: 8300000, guid: 72d19550e62340542a5e0c857184a107, type: 3}
+  barkVolume: 0.85
+  barkCooldown: 0.45
   canMove: 1
 --- !u!1001 &9175814802723159415
 PrefabInstance:

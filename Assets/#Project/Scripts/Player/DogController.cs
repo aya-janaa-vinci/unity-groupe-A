@@ -24,11 +24,19 @@ public class DogController : MonoBehaviour
     [SerializeField] private float stepHeight = 0.38f;
     [SerializeField] private float stepSmooth = 4.5f;
 
+    [Header("Aboiement (F)")]
+    [SerializeField] private AudioClip[] barkClips;
+    [SerializeField] [Range(0f, 1f)] private float barkVolume = 0.85f;
+    [SerializeField] private float barkCooldown = 0.45f;
+
     public bool canMove = true; // Pour situations où le chien ne peut pas bouger, commme en phase 1.
 
     private Rigidbody rb;
+    private AudioSource barkAudioSource;
     private Vector3 moveDirection;
     private bool isRunning;
+    private float nextBarkTime = 0f;
+    private int lastBarkIndex = -1;
 
     private void Awake()
     {
@@ -43,10 +51,23 @@ public class DogController : MonoBehaviour
         {
             cameraTransform = Camera.main.transform;
         }
+
+        barkAudioSource = GetComponent<AudioSource>();
+        if (barkAudioSource == null)
+        {
+            barkAudioSource = gameObject.AddComponent<AudioSource>();
+            barkAudioSource.playOnAwake = false;
+            barkAudioSource.spatialBlend = 0.65f;
+            barkAudioSource.minDistance = 2f;
+            barkAudioSource.maxDistance = 25f;
+            barkAudioSource.bypassReverbZones = false;
+        }
     }
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         if (!canMove)
         {
             moveDirection = Vector3.zero;
@@ -76,10 +97,12 @@ public class DogController : MonoBehaviour
 
         moveDirection = (camForward * vertical + camRight * horizontal).normalized;
 
-        // Aboiement avec la touche F
-        if (Input.GetKeyDown(KeyCode.F))
+        // Aboiement avec la touche F (animation + son)
+        if (Input.GetKeyDown(KeyCode.F) && Time.time >= nextBarkTime)
         {
+            nextBarkTime = Time.time + barkCooldown;
             animator.SetTrigger(ANIMATION_BARK);
+            PlayBarkSound();
         }
 
         // Envoi de la vitesse à l'Animator (0 = Idle, 0.5 = Walk, 1 = Run)
@@ -143,5 +166,23 @@ public class DogController : MonoBehaviour
                 rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
             }
         }
+    }
+
+    private void PlayBarkSound()
+    {
+        if (barkAudioSource == null || barkClips == null || barkClips.Length == 0) return;
+
+        int index = Random.Range(0, barkClips.Length);
+        if (barkClips.Length > 1 && index == lastBarkIndex)
+        {
+            index = (index + 1) % barkClips.Length;
+        }
+
+        lastBarkIndex = index;
+        AudioClip clip = barkClips[index];
+        if (clip == null) return;
+
+        barkAudioSource.pitch = Random.Range(0.93f, 1.08f);
+        barkAudioSource.PlayOneShot(clip, barkVolume);
     }
 }
