@@ -36,17 +36,20 @@ public static class GameTexts
     public const string DLG_CAGE_NEEDS_KEY_1 = "Hmm, on dirait qu'il faut une clé spéciale pour ouvrir cette cage.";
     public const string DLG_CAGE_NEEDS_KEY_2 = "Où peut-elle bien être ?!";
     public const string DLG_CAGE_STILL_NEEDS_KEY = "Toujours verrouillée... il me faut vraiment cette clé spéciale.";
+    public const string DLG_START_CAGE_STILL_NEEDS_KEY = "Toujours fermée...";
     public const string DLG_PRISONER_DEFAULT = "Merci ! Occupe-toi de libérer un autre chien !";
     public const string DLG_KEY_PICKUP = "Une clé !";
-    public const string DLG_KEY_PICKUP_UNKNOWN = "Une clé spéciale ! Elle doit ouvrir une cage verrouillée quelque part...";
+    public const string DLG_START_CAGE_KEY_EARLY = "Mmh, une clé..";
+    public const string DLG_START_CAGE_KEY_KNOWN = "Une clé ! Peut-être qu'elle fonctionnera sur ma cage..";
+    public const string DLG_KEY_PICKUP_UNKNOWN = "Une clé spéciale ! Mmh, intéressant";
     public const string DLG_KEY_PICKUP_KNOWN = "La clé spéciale ! Retournons libérer le grand chien dans sa cage !";
     public const string DLG_DOOR_REQUIRES_DOGS = "Je peux pas passer par là tant que tous les freros ne sont pas libres !";
     public const string DLG_INSPECT_DEFAULT = "Ew...";
 
     // --- Sequence d'inspection des gardes morts (ordre libre) ---
-    public const string DLG_CORPSE_FIRST = "Ew... c'est quoi ça ?! Il bouge plus le gars... j'ai un très mauvais pressentiment.";
+    public const string DLG_CORPSE_FIRST = "Ew... c'est quoi ça ?! J'ai un très mauvais pressentiment.";
     public const string DLG_CORPSE_SECOND = "Encore un ?! Ok, quoi que ce soit qui traîne à cet étage, je veux PAS le croiser...";
-    public const string DLG_CORPSE_REPEAT = "Toujours aussi mort... mieux vaut pas traîner ici.";
+    public const string DLG_CORPSE_REPEAT = "Toujours aussi mort...";
 
     // --- Prompts d'interaction ---
     public const string PROMPT_EXAMINE_LOCK = "Examiner le cadenas";

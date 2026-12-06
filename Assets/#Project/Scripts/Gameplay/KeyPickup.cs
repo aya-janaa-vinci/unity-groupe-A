@@ -33,9 +33,22 @@ public class KeyPickup : MonoBehaviour
             {
                 hud.HidePrompt();
                 bool cageAlreadySeen = targetCage != null && targetCage.HasBeenExaminedWithoutKey;
-                string contextualDialogue = cageAlreadySeen
-                    ? GameTexts.DLG_KEY_PICKUP_KNOWN
-                    : GameTexts.DLG_KEY_PICKUP_UNKNOWN;
+                bool isStartCageKey = targetCage != null && targetCage.IsPlayerStartCage;
+                string contextualDialogue;
+
+                if (isStartCageKey)
+                {
+                    contextualDialogue = cageAlreadySeen
+                        ? GameTexts.DLG_START_CAGE_KEY_KNOWN
+                        : GameTexts.DLG_START_CAGE_KEY_EARLY;
+                }
+                else
+                {
+                    contextualDialogue = cageAlreadySeen
+                        ? GameTexts.DLG_KEY_PICKUP_KNOWN
+                        : GameTexts.DLG_KEY_PICKUP_UNKNOWN;
+                }
+
                 hud.ShowDialogue(GameTexts.SPEAKER_PLAYER, contextualDialogue);
             }
 

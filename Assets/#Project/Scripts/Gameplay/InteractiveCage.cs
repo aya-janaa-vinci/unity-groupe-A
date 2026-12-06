@@ -50,6 +50,7 @@ public class InteractiveCage : MonoBehaviour
 
     public bool HasBeenExaminedWithoutKey => missingKeyDialogueStarted;
     public bool IsUnlocked => isUnlocked;
+    public bool IsPlayerStartCage => isPlayerStartCage;
 
     public void GiveKey()
     {
@@ -117,7 +118,9 @@ public class InteractiveCage : MonoBehaviour
                     {
                         hud.ShowDialogue(
                             GameTexts.SPEAKER_PLAYER,
-                            GameTexts.DLG_CAGE_STILL_NEEDS_KEY
+                            isPlayerStartCage
+                                ? GameTexts.DLG_START_CAGE_STILL_NEEDS_KEY
+                                : GameTexts.DLG_CAGE_STILL_NEEDS_KEY
                         );
                     }
                 }
