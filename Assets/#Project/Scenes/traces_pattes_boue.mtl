@@ -1,0 +1,8 @@
+# Material pour traces de pattes en boue sechee (style cartoon mat)
+newmtl BoueSechee_Mat
+Ka 0.14 0.13 0.12
+Kd 0.18 0.16 0.15
+Ks 0.03 0.03 0.03
+Ns 6.0
+d 1.0
+illum 2
