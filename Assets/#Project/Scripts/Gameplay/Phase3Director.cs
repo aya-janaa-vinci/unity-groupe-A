@@ -69,6 +69,12 @@ public class Phase3Director : MonoBehaviour
     [SerializeField] private GameObject guardFlashlightBeam;
     [SerializeField] private MonoBehaviour[] enemyScriptsToDisable;   // patrouille, détection... pour qu'ils restent immobiles
 
+    [Header("Placement des ennemis à l’alarme")]
+    [SerializeField] private Transform guardDoorPoint;
+    [SerializeField] private Transform directorDoorPoint;
+    [SerializeField] private AudioSource directorSnoreAudio;
+    private bool enemiesPlaced;
+
     [Header("Placements (objets vides, un par chien)")]
     [SerializeField] private Transform[] confrontationSlots;   // où les chiens se mettent avant l'attaque
     [SerializeField] private Transform[] exitSlots;            // où les chiens s'arrêtent devant la porte
@@ -76,6 +82,10 @@ public class Phase3Director : MonoBehaviour
     [Header("Alarme")]
     [SerializeField] private GameObject[] alarmObjects;   // prefab de la sirène (désactivé au départ)
     [SerializeField] private AudioSource alarmAudio;      // facultatif
+
+    [Header("Son de chute des ennemis")]
+    [SerializeField] private AudioClip fallSound;
+    [SerializeField, Range(0f, 1f)] private float fallVolume = 1f;
 
     [Header("Sortie")]
     [SerializeField] private InteractiveDoor[] exitDoors;
@@ -107,10 +117,6 @@ public class Phase3Director : MonoBehaviour
 
     void Start()
     {
-        foreach (AllyDog a in allies)
-        {
-            if (a.dog != null) a.dog.gameObject.SetActive(false);
-        }
         foreach (GameObject g in alarmObjects)
         {
             if (g != null) g.SetActive(false);
@@ -118,10 +124,6 @@ public class Phase3Director : MonoBehaviour
         foreach (Camera c in new[] { camDogs, camGuard, camDirector, camAttack, camFreedom })
         {
             if (c != null) c.gameObject.SetActive(false);
-        }
-        foreach (MonoBehaviour m in enemyScriptsToDisable)
-        {
-            if (m != null) m.enabled = false;
         }
         foreach (InteractiveDoor door in exitDoors)
         {
@@ -134,11 +136,6 @@ public class Phase3Director : MonoBehaviour
     public void OnAllDogsFreed()
     {
         if (step != Step.NotStarted) return;
-
-        if (guardFlashlightBeam != null)
-        {
-            guardFlashlightBeam.SetActive(false);
-        }
 
         step = Step.AllFreed;
         StartCoroutine(AllFreedRoutine());
@@ -208,6 +205,7 @@ public class Phase3Director : MonoBehaviour
             if (g != null) g.SetActive(true);
         }
         if (alarmAudio != null) alarmAudio.Play();
+        PlaceEnemiesAtDoor();
         yield return new WaitForSeconds(1.5f);
 
         yield return StartCoroutine(Say(RIKSOU, LINE_HIDEOUT_2, null));
@@ -221,9 +219,56 @@ public class Phase3Director : MonoBehaviour
         busy = false;
     }
 
+    private void PlaceEnemiesAtDoor()
+    {
+        if (enemiesPlaced) return;
+        enemiesPlaced = true;
+
+        if (directorSnoreAudio != null) directorSnoreAudio.Stop();
+        if (guardFlashlightBeam != null) guardFlashlightBeam.SetActive(false);
+
+        foreach (MonoBehaviour script in enemyScriptsToDisable)
+        {
+            if (script != null && script != this) script.enabled = false;
+        }
+
+        if (guard != null)
+        {
+            foreach (GuardPatrol patrol in guard.GetComponentsInChildren<GuardPatrol>(true))
+                patrol.enabled = false;
+        }
+
+        PlaceEnemy(guard, guardDoorPoint);
+        PlaceEnemy(director, directorDoorPoint);
+    }
+
+    private void PlaceEnemy(Transform enemy, Transform point)
+    {
+        if (enemy == null || point == null)
+        {
+            Debug.LogWarning("[Phase3] Ennemi ou point de sortie non renseigné.", this);
+            return;
+        }
+
+        // La confrontation est statique : aucun agent ne doit reprendre le déplacement.
+        foreach (NavMeshAgent agent in enemy.GetComponentsInChildren<NavMeshAgent>(true))
+        {
+            if (agent.enabled && agent.isOnNavMesh) agent.ResetPath();
+            agent.enabled = false;
+        }
+
+        enemy.SetPositionAndRotation(point.position, point.rotation);
+        foreach (Animator anim in enemy.GetComponentsInChildren<Animator>(true))
+        {
+            anim.applyRootMotion = false;
+            if (HasParameter(anim, ANIM_SPEED)) anim.SetFloat(ANIM_SPEED, 0f);
+        }
+    }
+
     // ------------------------------------------------------------------ étape 3 : face au garde et au directeur
     private IEnumerator ConfrontationRoutine()
     {
+        PlaceEnemiesAtDoor();
         busy = true;
         Freeze(true);
         StopFollowing();
@@ -346,6 +391,14 @@ public class Phase3Director : MonoBehaviour
             yield return null;
         }
         enemy.rotation = to;
+
+        if (fallSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                fallSound, enemy.position, fallVolume
+            );
+        }
+
         koCount--;
     }
 
@@ -372,6 +425,7 @@ public class Phase3Director : MonoBehaviour
         }
 
         Freeze(false);
+        StartFollowing();
 
         if (hud != null) hud.ShowObjective("Sortir !");
 
@@ -569,5 +623,5 @@ public class Phase3Director : MonoBehaviour
     private void Test3() { ActivateAllies(); step = Step.HideoutDone; Trigger(Stage.Stairs); }
 
     [ContextMenu("Test 4 - Porte de sortie")]
-    private void Test4() { ActivateAllies(); step = Step.ConfrontationDone; Trigger(Stage.ExitDoor); }
+    private void Test4() { PlaceEnemiesAtDoor(); ActivateAllies(); step = Step.ConfrontationDone; Trigger(Stage.ExitDoor); }
 }
