@@ -78,8 +78,8 @@ public class Phase3Director : MonoBehaviour
     [SerializeField] private AudioSource alarmAudio;      // facultatif
 
     [Header("Sortie")]
-    [SerializeField] private InteractiveDoor exitDoor;
-    [SerializeField] private string victorySceneName = "";   // laisse vide pour utiliser seulement l'événement
+    [SerializeField] private InteractiveDoor[] exitDoors;
+    [SerializeField] private string victorySceneName = "";
     [SerializeField] private UnityEvent onEscaped;
 
     private Step step = Step.NotStarted;
@@ -123,7 +123,11 @@ public class Phase3Director : MonoBehaviour
         {
             if (m != null) m.enabled = false;
         }
-        if (exitDoor != null) exitDoor.SetLocked(true);
+        foreach (InteractiveDoor door in exitDoors)
+        {
+            if (door != null)
+                door.SetLocked(true);
+        }
     }
 
     // ------------------------------------------------------------------ appelé par CageManager
@@ -358,10 +362,13 @@ public class Phase3Director : MonoBehaviour
 
         yield return StartCoroutine(Say(RIKSOU, LINE_EXIT, null));
 
-        if (exitDoor != null)
+        foreach (InteractiveDoor door in exitDoors)
         {
-            exitDoor.SetLocked(false);
-            exitDoor.Open();
+            if (door != null)
+            {
+                door.SetLocked(false);
+                door.Open();
+            }
         }
 
         Freeze(false);

@@ -151,8 +151,6 @@ public class CageManager : MonoBehaviour
         }
     }
 
-<<<<<<< HEAD
-=======
     private string PickLastDogFreedLine()
     {
         if (GameTexts.LAST_DOG_FREED_LINES == null || GameTexts.LAST_DOG_FREED_LINES.Length == 0)
@@ -162,7 +160,6 @@ public class CageManager : MonoBehaviour
 
         return GameTexts.LAST_DOG_FREED_LINES[Random.Range(0, GameTexts.LAST_DOG_FREED_LINES.Length)];
     }
->>>>>>> 0daaf4c1fe86b8029325f0043fd880c5aa3dfcbb
 
     private string PickNextFreedDogLine()
     {
