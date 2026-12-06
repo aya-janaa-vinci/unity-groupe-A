@@ -57,7 +57,7 @@ public class MainMenuController : MonoBehaviour
         Button creditsButton = root.Q<Button>("QuitButton");
         if (creditsButton != null)
             {
-                creditsButton.clicked += () => SceneManager.LoadScene("credits_menu_scene");
+                creditsButton.clicked += () => SceneManager.LoadScene("credit_menu_scene");
             }
         else
             {
